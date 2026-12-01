@@ -596,7 +596,7 @@ function DayPage(p){var E=p.E,k=p.day;
         ft?h("div",null,h("button",{type:"button",className:"sub","data-sec":"المصنع",onClick:function(){tog("المصنع")}},h("b",null,(open["المصنع"]?"▾ ":"‹ ")+"مصاريف المصنع"),h("b",{style:{color:"#d6443f"}},"−"+ar(ft))),
           h(Collapse,{open:!!open["المصنع"]},FAC.map(function(x){return by[x]?row(x.replace("المصنع - ",""),by[x],44,x):null}))):null)}
     else kids=h("div",null,s.c.map(function(c){return by[c]?row(c,by[c],28,c):null}));
-    return h("div",{key:s.n},h("button",{type:"button",className:"sec"+(isOpen?" open":""),"data-sec":s.n,style:{background:col+"22",borderRightColor:col},onClick:function(){tog(s.n)}},h("b",{style:{color:col}},h("span",{className:"arr"},"‹")+" "+s.n),h("b",{style:{color:"#d6443f"}},"−"+ar(tot))),h(Collapse,{open:isOpen},kids))});
+    return h("div",{key:s.n},h("button",{type:"button",className:"sec"+(isOpen?" open":""),"data-sec":s.n,style:{background:col+"22",borderRightColor:col},onClick:function(){tog(s.n)}},h("b",{style:{color:col}},h("span",{className:"arr"},"‹")," "+s.n),h("b",{style:{color:"#d6443f"}},"−"+ar(tot))),h(Collapse,{open:isOpen},kids))});
   var other=0,otherRows=[];Object.keys(by).forEach(function(c){if(secOf(c)==="أخرى"){other+=by[c];otherRows.push(row(c,by[c],28,c))}});
   var ed=edit?E.filter(function(x){return x.id===edit})[0]:null;
   return h("div",null,
