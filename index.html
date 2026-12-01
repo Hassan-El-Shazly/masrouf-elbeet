@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصروف البيت</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:#f3efe6;color:#26231e;font-size:18px}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:22px;margin:6px 0 12px;text-align:center}
+.bal{background:#1f5c46;color:#fff;border-radius:18px;padding:18px;text-align:center}
+.bal small{display:block;opacity:.85;font-size:16px}
+.bal b{display:block;font-size:44px;margin:4px 0}
+.bal.neg{background:#a3342b}
+.sum{display:flex;gap:8px;margin-top:12px}
+.sum div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:15px}
+.sum b{display:block;font-size:20px}
+.in b{color:#1f5c46}.out b{color:#a3342b}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:14px}
+.card h2{margin:0 0 10px;font-size:19px}
+label{display:block;font-size:15px;margin:8px 0 4px;color:#5b564b}
+input{width:100%;font:inherit;padding:12px;border:2px solid #d9d2c1;border-radius:10px;background:#fffdf8}
+input:focus{outline:none;border-color:#1f5c46}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #d9d2c1;background:#fffdf8;border-radius:999px;padding:8px 14px;font:inherit;font-size:16px;cursor:pointer}
+.chip.on{background:#a3342b;border-color:#a3342b;color:#fff}
+.btn{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;color:#fff;cursor:pointer}
+.btn.g{background:#1f5c46}.btn.r{background:#a3342b}
+.day{margin-top:14px}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px;border-bottom:2px solid #d9d2c1;font-weight:700}
+.dayh span{font-size:14px;font-weight:400;color:#5b564b}
+.row{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #eee7d6}
+.row .t{flex:1}.row .t small{display:block;color:#7a7466;font-size:13px}
+.row .a{font-weight:700;white-space:nowrap}
+.row .a.i{color:#1f5c46}.row .a.o{color:#a3342b}
+.del{border:0;background:none;color:#999;font-size:22px;cursor:pointer;padding:4px 8px}
+.empty{text-align:center;color:#7a7466;padding:20px}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;font:inherit;font-weight:700;background:#e4dcc9;cursor:pointer}
+.tabs button.on{background:#26231e;color:#fff}
+.hide{display:none}.back{border:0;background:none;font:inherit;font-weight:700;color:#1f5c46;padding:6px 0;cursor:pointer}.dc{display:block;width:100%;text-align:right;border:0;font:inherit;cursor:pointer}.dc .l{display:flex;justify-content:space-between;align-items:center}.dc .m{color:#5b564b;font-size:15px;margin-top:4px}.cr{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #eee7d6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>مصروف البيت</h1>
+<div id="bal" class="bal"><small>المتبقي معاك</small><b id="balv">0</b><small>جنيه</small></div>
+<div class="sum"><div class="in">إجمالي الدخل<b id="tin">0</b></div><div class="out">إجمالي المصروف<b id="tout">0</b></div></div>
+<div id="home">
+<div class="card"><h2>قبضت كام؟</h2>
+<label>المبلغ (جنيه)</label><input id="ia" inputmode="decimal" placeholder="مثلاً 10000">
+<label>ملاحظة (اختياري)</label><input id="in" placeholder="مثلاً المرتب">
+<label>التاريخ</label><input id="id" type="date">
+<button class="btn g" id="addI" type="button">أضف للرصيد</button></div>
+<div class="card"><h2>يوم جديد</h2><label>التاريخ</label><input id="nd" type="date"><button class="btn r" id="openD" type="button">افتح صفحة اليوم</button></div>
+<div id="days"></div>
+</div>
+<div id="dayv" class="hide"></div>
+</div>
+<script>
+var CATS=["مواصلات","أكل","مصاريف العيال","فواتير","بيت","أخرى"];
+var KEY="masrofy.v1",E=[],cat=CATS[0],cur=null;
+try{E=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){E=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function ar(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:2})}
+function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace("٫",".").replace("،","").replace(/,/g,"");return parseFloat(s)}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dayName(s){var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()]+" "+(+p[2])+"/"+(+p[1])+"/"+p[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sums(upTo){var i=0,o=0;E.forEach(function(x){if(upTo===undefined||x.d<=upTo){if(x.t==="i")i+=x.a;else o+=x.a}});return{i:i,o:o,b:i-o}}
+function updTop(){var t=sums();$("balv").textContent=ar(t.b);$("tin").textContent=ar(t.i);$("tout").textContent=ar(t.o);$("bal").className="bal"+(t.b<0?" neg":"")}
+function dayKeys(){var m={};E.forEach(function(x){m[x.d]=1});if(cur)m[cur]=1;return Object.keys(m).sort().reverse()}
+function renderHome(){
+  updTop();var ks=dayKeys();
+  $("days").innerHTML=ks.length?ks.map(function(k){var d=E.filter(function(x){return x.d===k}),o=0,i=0;d.forEach(function(x){if(x.t==="i")i+=x.a;else o+=x.a});var left=sums(k).b;
+   return '<div class="card" style="padding:0"><button class="dc card" style="margin:0" type="button" data-d="'+k+'"><div class="l"><b>'+dayName(k)+'</b><span style="color:'+(left<0?'#a3342b':'#1f5c46')+';font-weight:700">'+ar(left)+' جنيه ‹</span></div><div class="m">صرفت '+ar(o)+(i?' • قبضت '+ar(i):'')+'</div></button></div>'}).join(""):'<div class="empty">لسه مفيش أيام.<br>سجّل المرتب وبعدين افتح صفحة يوم.</div>';
+}
+function openDay(k){cur=k;$("home").className="hide";$("dayv").className="";renderDay();window.scrollTo(0,0)}
+function goHome(){cur=null;$("dayv").className="hide";$("home").className="";renderHome()}
+function renderDay(){
+  updTop();var k=cur,d=E.filter(function(x){return x.d===k}),prev=0;
+  E.forEach(function(x){if(x.d<k)prev+=x.t==="i"?x.a:-x.a});
+  var inc=0,exp=0,by={};d.forEach(function(x){if(x.t==="i")inc+=x.a;else{exp+=x.a;by[x.c]=(by[x.c]||0)+x.a}});
+  var left=prev+inc-exp;
+  var h='<button class="back" type="button" id="bk">› رجوع للأيام</button>';
+  h+='<div class="card"><h2>'+dayName(k)+'</h2>';
+  h+='<div class="cr"><span>الرصيد من قبل اليوم</span><b>'+ar(prev)+'</b></div>';
+  if(inc)h+='<div class="cr"><span>قبضت النهارده</span><b style="color:#1f5c46">+'+ar(inc)+'</b></div>';
+  Object.keys(by).forEach(function(c){h+='<div class="cr"><span>'+esc(c)+'</span><b style="color:#a3342b">−'+ar(by[c])+'</b></div>'});
+  h+='<div class="cr" style="border:0;font-size:20px"><b>المتبقي آخر اليوم</b><b style="color:'+(left<0?'#a3342b':'#1f5c46')+'">'+ar(left)+' جنيه</b></div></div>';
+  h+='<div class="card"><h2>صرفت إيه؟</h2><div class="chips" id="cats">'+CATS.map(function(c,i){return '<button type="button" class="chip'+(c===cat?' on':'')+'" data-i="'+i+'">'+c+'</button>'}).join("")+'</div><label>المبلغ (جنيه)</label><input id="ea" inputmode="decimal" placeholder="مثلاً 50"><label>ملاحظة (اختياري)</label><input id="en" placeholder="مثلاً بنزين"><button class="btn r" id="addE" type="button">سجّل المصروف</button></div>';
+  h+='<div class="card"><h2>تفاصيل اليوم</h2>'+(d.length?d.slice().reverse().map(function(x){return '<div class="row"><div class="t">'+(x.t==="i"?'قبض':esc(x.c))+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div><div class="a '+x.t+'">'+(x.t==="i"?'+':'−')+ar(x.a)+'</div><button class="del" type="button" data-id="'+x.id+'" aria-label="مسح">×</button></div>'}).join(""):'<div class="empty">مفيش حاجة متسجلة في اليوم ده.</div>')+'</div>';
+  $("dayv").innerHTML=h;
+  $("bk").onclick=goHome;
+  $("cats").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null){cat=CATS[i];renderDay()}};
+  $("addE").onclick=function(){var a=num($("ea").value);if(!(a>0)){$("ea").style.borderColor="#a3342b";$("ea").focus();return}
+    E.push({id:Date.now()+Math.floor(Math.random()*1000),t:"o",a:a,c:cat,n:$("en").value.trim(),d:cur});save();renderDay()};
+}
+$("dayv").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id)return;
+  if(e.target.getAttribute("data-sure")===id){E=E.filter(function(x){return String(x.id)!==id});save();renderDay()}
+  else{e.target.setAttribute("data-sure",id);e.target.textContent="مسح؟";e.target.style.color="#a3342b";e.target.style.fontSize="15px"}};
+$("days").onclick=function(e){var n=e.target;while(n&&n!==this&&!n.getAttribute("data-d"))n=n.parentNode;if(n&&n.getAttribute("data-d"))openDay(n.getAttribute("data-d"))};
+$("addI").onclick=function(){var a=num($("ia").value);if(!(a>0)){$("ia").style.borderColor="#a3342b";$("ia").focus();return}
+  E.push({id:Date.now()+Math.floor(Math.random()*1000),t:"i",a:a,c:"",n:$("in").value.trim(),d:$("id").value||today()});save();$("ia").value="";$("in").value="";renderHome()};
+$("openD").onclick=function(){openDay($("nd").value||today())};
+$("id").value=today();$("nd").value=today();renderHome();
+</script>
+</body>
+</html>
