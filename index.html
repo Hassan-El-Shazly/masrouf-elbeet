@@ -485,6 +485,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 if(!window.React||!window.ReactDOM){document.getElementById("root").innerHTML='<div class="boot">محتاج إنترنت أول مرة تفتح فيها الصفحة دي. اتأكد من النت وجرّب تاني.</div>';return}
 var useState=React.useState,useEffect=React.useEffect,useRef=React.useRef,h=React.createElement;
 var NQ={"أكل":"أكلت إيه؟","مشاريب":"شربت إيه؟","مواصلات":"مواصلات إيه؟"};
+var NOTEC=["مواصلات","أكل","مشاريب","مصاريف البيت"];function noteOk(c){return NOTEC.indexOf(c)>-1}
 var SECS=[{n:"مصاريف الشغل",k:"#4c6ef5",c:["مواصلات","أكل","مشاريب"]},{n:"مصاريف منزلية",k:"#e8890c",c:["مصاريف البيت","المصنع - حسن","المصنع - عمر","المصنع - أم حسن"]},{n:"مصاريف مدرسية",k:"#9c36b5",c:["مصاريف مدرسية"]},{n:"مصاريف طوارئ",k:"#e03131",c:["مصاريف طوارئ"]},{n:"فواتير",k:"#0ca678",c:["انبوبة","مياه","كهرباء","إنترنت"]}];
 var CATS=[];SECS.forEach(function(s){s.c.forEach(function(c){CATS.push(c)})});
 var FAC=["المصنع - حسن","المصنع - عمر","المصنع - أم حسن"];
@@ -672,11 +673,11 @@ function DayPage(p){var E=p.E,k=p.day;
   function tog(key){var o=Object.assign({},open);o[key]=!o[key];setOpen(o)}
   function pick(c){setCat(c);setFerr("");if(!edit)setNote("");setTimeout(function(){var el=document.getElementById("ea");if(el){try{el.focus({preventScroll:true})}catch(x){el.focus()}}var q=document.getElementById("inl");if(q&&q.scrollIntoView)q.scrollIntoView({behavior:"smooth",block:"center"})},60)}
   function submit(){var v=num(amt);if(!(v>0)){setFerr("اكتب المبلغ الأول");p.toast("اكتب المبلغ الأول");return}
-    var L,rest;if(edit){rest=E.filter(function(x){return x.id!==edit});L=rest.concat([{id:edit,t:"o",a:v,c:cat,n:note.trim(),d:k}])}else{rest=E;L=E.concat([{id:0,t:"o",a:v,c:cat,n:note.trim(),d:k}])}
+    var L,rest;if(edit){rest=E.filter(function(x){return x.id!==edit});L=rest.concat([{id:edit,t:"o",a:v,c:cat,n:noteOk(cat)?note.trim():"",d:k}])}else{rest=E;L=E.concat([{id:0,t:"o",a:v,c:cat,n:noteOk(cat)?note.trim():"",d:k}])}
     if(!okList(L)){var m=noMoney(availFrom(rest,k));setFerr(m);p.toast(m,4000);return}
     setFerr("");
-    if(edit){p.save(E.map(function(x){return x.id===edit?{id:x.id,t:"o",a:v,c:cat,n:note.trim(),d:k}:x}));setEdit(null);setCat(null);setAmt("");setNote("");p.toast("تم حفظ التعديل ✓")}
-    else{var cc=cat;p.save(E.concat([{id:uid(),t:"o",a:v,c:cat,n:note.trim(),d:k}]));setCat(null);setAmt("");setNote("");p.toast("تم تسجيل "+ar(v)+" جنيه ("+cc+") ✓")}
+    if(edit){p.save(E.map(function(x){return x.id===edit?{id:x.id,t:"o",a:v,c:cat,n:noteOk(cat)?note.trim():"",d:k}:x}));setEdit(null);setCat(null);setAmt("");setNote("");p.toast("تم حفظ التعديل ✓")}
+    else{var cc=cat;p.save(E.concat([{id:uid(),t:"o",a:v,c:cat,n:noteOk(cat)?note.trim():"",d:k}]));setCat(null);setAmt("");setNote("");p.toast("تم تسجيل "+ar(v)+" جنيه ("+cc+") ✓")}
     setAmt("");setNote("")}
   function startEdit(x){if(x.t==="o"){setEdit(x.id);setCat(CATS.indexOf(x.c)>-1?x.c:CATS[0]);setAmt(String(x.a));setNote(x.n||"");setFerr("");setTimeout(function(){var el=document.getElementById("inl")||document.getElementById("frm");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"})},80)}
     else{var v=prompt("المبلغ الجديد:",x.a);if(v===null)return;var n=num(v);if(!(n>0)){p.toast("المبلغ غير صحيح");return}var L=E.map(function(y){return y.id===x.id?{id:y.id,t:y.t,a:n,c:y.c,n:y.n,d:y.d}:y});if(!okList(L)){p.toast("مينفعش تقلل الدخل ده، لأن فلوسه اتصرفت",4000);return}var nt=prompt("ملاحظة:",x.n||"");p.save(L.map(function(y){return y.id===x.id&&nt!==null?{id:y.id,t:y.t,a:y.a,c:y.c,n:nt.trim(),d:y.d}:y}));p.toast("تم حفظ التعديل ✓")}}
@@ -702,7 +703,7 @@ function DayPage(p){var E=p.E,k=p.day;
       SECS.map(function(s){return h("div",{key:s.n},h("div",{className:"secl",style:{color:s.k}},s.n),h("div",{className:"chips"},s.c.map(function(c){var on=c===cat;return h("button",{key:c,type:"button",className:"chip","data-c":c,style:{borderColor:s.k,background:on?"linear-gradient(135deg,"+s.k+","+s.k+"cc)":undefined,color:on?"#fff":undefined},onClick:function(){pick(c)}},c)})),
         cat&&s.c.indexOf(cat)>-1?h("div",{className:"inl",id:"inl"},
           h("label",null,"دفعت كام؟ (جنيه)"),h("input",{id:"ea",inputMode:"decimal",placeholder:"مثلاً 50",value:amt,onChange:function(e){setAmt(e.target.value)}}),
-          h("label",null,(NQ[cat]||(cat==="مصاريف البيت"?"جبت إيه؟":"ملاحظة"))+" (اختياري)"),h("input",{id:"en",placeholder:cat==="مصاريف البيت"?"مثلًا: جبت عدس":"اكتب هنا",value:note,maxLength:80,onChange:function(e){setNote(e.target.value)}}),
+          noteOk(cat)?h("label",null,(NQ[cat]||"جبت إيه؟")+" (اختياري)"):null,noteOk(cat)?h("input",{id:"en",placeholder:cat==="مصاريف البيت"?"مثلًا: جبت عدس":"اكتب هنا",value:note,maxLength:80,onChange:function(e){setNote(e.target.value)}}):null,
           ferr?h("div",{className:"err",id:"ferr"},ferr):null,
           h("button",{className:"btn r",id:"addE",type:"button",onClick:submit},ed?"احفظ التعديل":"سجّل المصروف"),
           ed?h("button",{className:"btn l",id:"cancelE",type:"button",onClick:function(){setEdit(null);setCat(null);setAmt("");setNote("");setFerr("")}},"إلغاء التعديل"):null):null)})),
@@ -766,4 +767,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
-</html>
+ </html>
