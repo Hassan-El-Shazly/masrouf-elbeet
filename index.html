@@ -176,6 +176,8 @@ body{font-size:clamp(20px,5.2vw,23px)}
 .btn{min-height:64px}.chip{min-height:54px}
 .wel h2{color:#fff}.wel input{margin-top:6px}
 .undo{margin-right:14px;border:0;border-radius:12px;background:#ffd166;color:#1a1208;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer}.bal .tout{margin-top:6px;opacity:1;font-weight:700}
+.gear{border:0;background:#18224a;color:#cfd8ff;border-radius:999px;padding:12px 22px;font:inherit;font-size:1.3em;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid #27346b}.gear span{font-size:.65em}
+.dot.dg{width:34px;height:44px;border-radius:10px;font-size:1.3em;line-height:38px;color:#fff;font-weight:700;direction:ltr}.dot.dg.on{background:rgba(255,255,255,.18);transform:none}
 </style>
 </head>
 <body>
@@ -540,7 +542,7 @@ function Num(props){var v=props.value,ref=useRef(v),el=useRef(null);
 var TT={s1:["اعمل رقم سري","اكتب 6 أرقام هتفتح بيها التطبيق"],s2:["اكتب الرقم تاني","للتأكيد"],enter:["اكتب الرقم السري",""],old:["الرقم السري الحالي","اكتبه الأول"],n1:["الرقم السري الجديد","اكتب 6 أرقام"],n2:["اكتب الجديد تاني","للتأكيد"],clr:["اكتب الرقم السري","علشان تكمّل"]};
 function Lock(p){ // p.mode: setup | enter | change | confirm
   var init=p.mode==="setup"?"s1":p.mode==="change"?"old":p.mode==="confirm"?"clr":"enter";
-  var a=useState(init),step=a[0],setStep=a[1],b=useState(""),buf=b[0],setBuf=b[1],c=useState(""),tmp=c[0],setTmp=c[1],d=useState(""),err=d[0],setErr=d[1],e=useState(false),shake=e[0],setShake=e[1],f=useState(false),forgot=f[0],setForgot=f[1],g=useState(false),sure=g[0],setSure=g[1];
+  var a=useState(init),step=a[0],setStep=a[1],b=useState(""),buf=b[0],setBuf=b[1],c=useState(""),tmp=c[0],setTmp=c[1],d=useState(""),err=d[0],setErr=d[1],e=useState(false),shake=e[0],setShake=e[1],f=useState(false),forgot=f[0],setForgot=f[1],g=useState(false),sure=g[0],setSure=g[1],vz=useState(false),vis=vz[0],setVis=vz[1];
   var fails=useRef(0),until=useRef(0);var PLEN=(step==="enter"||step==="old"||step==="clr")?((p.rec&&p.rec.l)||5):6;
   function bad(m,to){setShake(true);setTimeout(function(){setShake(false);setBuf("");if(to)setStep(to);setErr(m)},400)}
   function submit(code){
@@ -558,7 +560,8 @@ function Lock(p){ // p.mode: setup | enter | change | confirm
   if(forgot)return h("div",{className:"lock",id:"lock"},h("div",{className:"lbox"},h("div",{className:"lt"},"نسيت الرقم؟"),h("div",{className:"lpanel",style:{marginTop:16}},"لو نسيت الرقم السري مفيش طريقة تفتح بيها من غير الرقم. الحل إنك تمسح كل البيانات وتبدأ من جديد. ",h("b",null,"لو كنت واخد نسخة احتياطية")," تقدر ترجعها بعد ما تعمل رقم جديد."),h("button",{className:"btn r",id:"lwipe",type:"button",onClick:function(){if(!sure){setSure(true);return}p.onWipe()}},sure?"متأكد؟ كل الحسابات هتتمسح":"امسح كل البيانات وابدأ من جديد"),h("button",{className:"lbtn",type:"button",onClick:function(){setForgot(false);setSure(false)}},"رجوع")));
   return h("div",{className:"lock",id:"lock"},h("div",{className:"lbox"},
     h("div",{className:"lt",id:"lt"},TT[step][0]),h("div",{className:"ls"},TT[step][1]),
-    h("div",{className:"dots"+(shake?" shake":""),id:"dots"},Array.apply(null,Array(PLEN)).map(function(_,i){return h("span",{key:i,className:"dot"+(i<buf.length?" on":"")})})),
+    h("div",{className:"dots"+(shake?" shake":""),id:"dots"},Array.apply(null,Array(PLEN)).map(function(_,i){return h("span",{key:i,className:"dot"+(vis?" dg":"")+(i<buf.length?" on":"")},vis&&i<buf.length?buf.charAt(i):"")})),
+    h("button",{className:"lbtn",id:"eyeBtn",type:"button",onClick:function(){setVis(!vis)}},vis?"🙈 اخفي الرقم":"👁 اظهر الرقم"),
     h("div",{className:"pad",id:"pad"},keys.map(function(k,i){return k===""?h("span",{key:i}):h("button",{key:i,type:"button","data-k":k,onClick:function(){key(String(k))}},k==="b"?"⌫":k)})),
     h("div",{className:"lerr",id:"lerr"},err),
     p.mode==="enter"?h("button",{className:"lbtn",id:"lforgot",type:"button",onClick:function(){setForgot(true)}},"نسيت الرقم السري؟"):null,
@@ -628,7 +631,7 @@ function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,
       h("button",{className:"btn l",id:"repClose",type:"button",onClick:p.close},"إغلاق")))}
 /* ---------- backup ---------- */
 function backupText(E){return JSON.stringify({app:"masrofy",v:1,data:E})}
-function Backup(p){var oo=useState(false),openB=oo[0],setOpenB=oo[1],a=useState(""),txt=a[0],setTxt=a[1],b=useState(false),sure=b[0],setSure=b[1];
+function Backup(p){var oo=useState(!!p.initOpen),openB=oo[0],setOpenB=oo[1],a=useState(""),txt=a[0],setTxt=a[1],b=useState(false),sure=b[0],setSure=b[1];
   function copy(){var t=backupText(p.E);setTxt(t);markBackup();var done=function(){p.toast("تم نسخ البيانات ✓ ابعتها لنفسك واحتفظ بيها")};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done()}
   function file(){markBackup();try{var bl=new Blob([backupText(p.E)],{type:"application/json"});var x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="masrouf-backup-"+today()+".json";document.body.appendChild(x);x.click();document.body.removeChild(x);p.toast("تم تحميل الملف ✓")}catch(e){p.toast("التحميل مش شغال هنا، استخدم النسخ")}}
@@ -722,13 +725,21 @@ var DayList=React.memo(function(p){var E=p.E,a=useState(30),lim=a[0],setLim=a[1]
   var rows=React.useMemo(function(){var by={};E.forEach(function(x){var r=by[x.d]||(by[x.d]={i:0,o:0});if(x.t==="i")r.i+=x.a;else r.o+=x.a});var ks=Object.keys(by).sort(),run=0,out=[];ks.forEach(function(k){run+=by[k].i-by[k].o;out.push({k:k,i:by[k].i,o:by[k].o,left:run})});return out.reverse()},[E]);
   if(!rows.length)return h("div",{className:"glass card empty"},"لسه مفيش أيام.",h("br"),"سجّل المرتب وبعدين افتح صفحة يوم.");
   return h("div",null,rows.slice(0,lim).map(function(r){return h(DayCard,{key:r.k,k:r.k,i:r.i,o:r.o,left:r.left,openDay:p.openDay})}),rows.length>lim?h("button",{className:"btn l",id:"moreDays",type:"button",onClick:function(){setLim(lim+30)}},"⬇ عرض أيام أقدم ("+(rows.length-lim)+")"):null)});
-function Home(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=useState(false),showClr=b[0],setShowClr=b[1],rp=useState(false),showRep=rp[0],setShowRep=rp[1],c=useState(""),ia=c[0],setIa=c[1],d=useState(""),inn=d[0],setIn=d[1],e=useState(today()),idt=e[0],setId=e[1],f=useState(today()),nd=f[0],setNd=f[1],tk=useState(0),setTick=tk[1];
+function Home(p){var a=useState(0);
+  return a[0]?h(SettingsPage,{p:p,bk:a[0]===2,back:function(){a[1](0);window.scrollTo(0,0)}}):h(HomeMain,Object.assign({},p,{openSet:function(b){a[1](b===true?2:1);window.scrollTo(0,0)}}))}
+function SettingsPage(q){var p=q.p;
+  return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 0"}},"⚙️ الإعدادات"),
+    h("div",{className:"glass card"},h("h2",null,"🔒 قفل التطبيق"),h("button",{className:"btn r",id:"lockNow2",type:"button",onClick:p.lockNow},"اقفل دلوقتي")),
+    h("div",{className:"glass card"},h("h2",null,"🔠 حجم الخط"),h("button",{className:"btn l",id:"fontBtn",type:"button",onClick:p.cycleFont},"الحجم: "+p.fontName+" (اضغط للتغيير)")),
+    h(LowCard,{toast:p.toast}),h("div",{className:"glass card"},h("h2",null,"👤 الاسم: "+(p.nm||"")),h("button",{className:"btn n",id:"chName",type:"button",onClick:p.chName},"تغيير الاسم")),h("div",{className:"glass card"},h("h2",null,"🔐 الرقم السري"),h("button",{className:"btn n",id:"chPin",type:"button",onClick:p.changePin},"تغيير الرقم السري")),
+    h(Backup,{E:p.E,save:p.save,toast:p.toast,initOpen:q.bk}))}
+function HomeMain(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=useState(false),showClr=b[0],setShowClr=b[1],rp=useState(false),showRep=rp[0],setShowRep=rp[1],c=useState(""),ia=c[0],setIa=c[1],d=useState(""),inn=d[0],setIn=d[1],e=useState(today()),idt=e[0],setId=e[1],f=useState(today()),nd=f[0],setNd=f[1],tk=useState(0),setTick=tk[1];
   
   
   function addInc(){var v=num(ia);if(!(v>0)){p.toast("اكتب المبلغ الأول");return}p.askPin(function(){p.save(E.concat([{id:uid(),t:"i",a:v,c:"",n:inn.trim(),d:idt||today()}]));setIa("");setIn("");setShowInc(false);p.toast("تم إضافة "+ar(v)+" جنيه للرصيد ✓")})}
   var last=+(lsGet(LBK)||lsGet(SINCE)||Date.now()),needBk=E.length>0&&Date.now()-last>7*86400000;
   return h("div",null,
-    needBk?h("div",{className:"remind",id:"remind"},h("div",null,"⏰ عدّى أسبوع من آخر نسخة احتياطية."),h("button",{className:"btn n",id:"remindGo",type:"button",onClick:function(){p.backupNow();setTick(function(x){return x+1})}},"💾 خد نسخة دلوقتي")):null,
+    needBk?h("div",{className:"remind",id:"remind"},h("div",null,"⏰ عدّى أسبوع من آخر نسخة احتياطية."),h("button",{className:"btn n",id:"remindGo",type:"button",onClick:function(){p.openSet(true)}},"💾 افتح النسخ الاحتياطي")):null,
     h("button",{className:"btn g big",id:"todayBtn",type:"button",onClick:function(){p.openDay(today())}},"☀️ النهارده، سجّل مصروف اليوم"),
     h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"showInc",type:"button",onClick:function(){setShowInc(!showInc);setShowClr(false);setShowRep(false)}},"➕ قبضت"),h("button",{className:"btn half r",id:"showClr",type:"button",onClick:function(){setShowClr(!showClr);setShowInc(false);setShowRep(false)}},"🗑 مسح السجل")),
     h("button",{className:"btn a",id:"showRep",type:"button",style:{background:"linear-gradient(135deg,#4c6ef5,#3b5bdb)"},onClick:function(){setShowRep(!showRep);setShowInc(false);setShowClr(false)}},"📊 تقرير الشهر"),
@@ -737,9 +748,7 @@ function Home(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=useS
     showClr?h(ClearPanel,{E:E,save:p.save,toast:p.toast,close:function(){setShowClr(false)},askPin:p.askPin,backup:p.backupNow}):null,
     h("div",{className:"glass card"},h("h2",null,"📅 يوم تاني"),h("label",null,"التاريخ"),h("input",{id:"nd",type:"date",value:nd,onChange:function(e){setNd(e.target.value)}}),h("button",{className:"btn a",id:"openD",type:"button",onClick:function(){p.openDay(nd||today())}},"📅 افتح صفحة اليوم")),
     h(DayList,{E:E,openDay:p.openDay}),
-    h("div",{className:"glass card"},h("h2",null,"🔠 حجم الخط"),h("button",{className:"btn l",id:"fontBtn",type:"button",onClick:p.cycleFont},"الحجم: "+p.fontName+" (اضغط للتغيير)")),
-    h(LowCard,{toast:p.toast}),h("div",{className:"glass card"},h("h2",null,"👤 الاسم: "+(p.nm||"")),h("button",{className:"btn n",id:"chName",type:"button",onClick:p.chName},"تغيير الاسم")),h("div",{className:"glass card"},h("h2",null,"🔐 الرقم السري"),h("button",{className:"btn n",id:"chPin",type:"button",onClick:p.changePin},"تغيير الرقم السري")),
-    h(Backup,{E:E,save:p.save,toast:p.toast}))}
+    h("div",{style:{textAlign:"center",marginTop:18}},h("button",{className:"gear",id:"gearBtn",type:"button","aria-label":"الإعدادات",onClick:p.openSet},"⚙️",h("span",null,"الإعدادات"))))}
 
 function LowCard(p){var a=useState(function(){return lsGet(LOWK)||""}),v=a[0],setV=a[1];
   return h("div",{className:"glass card"},h("h2",null,"⚠ تنبيه الرصيد"),h("label",null,"نبّهني لما الباقي يقل عن (جنيه)، سيبها فاضية للتنبيه التلقائي"),h("input",{id:"lowIn",inputMode:"numeric",placeholder:"مثلًا 500",value:v,onChange:function(e){setV(e.target.value.replace(/[^0-9]/g,""))}}),h("button",{className:"btn n",id:"lowOk",type:"button",onClick:function(){lsSet(LOWK,v);p.toast(v?"هنبّهك لما الباقي يقل عن "+ar(v):"رجع التنبيه التلقائي ✓")}},"حفظ"))}
@@ -764,7 +773,7 @@ function App(){
       h(Greeting,{name:nm}),
       h("div",{className:"top"},h("h1",null,"مصروف البيت"),h("button",{className:"pill",id:"lockNow",type:"button",onClick:function(){setLocked(true)}},"🔒 قفل")),
       h(Balance,{E:E,pop:pop%2===1&&false}),
-      day?h(DayPage,{E:E,day:day,save:save,toast:toast,askPin:function(cb){setAsk({kind:"confirm",cb:cb})},back:function(){setDay(null);window.scrollTo(0,0)}}):h(Home,{nm:nm,chName:function(){var v=prompt("اكتب اسمك:",nm);if(v===null)return;v=v.trim();if(!v)return;lsSet(NAMEK,v);setNm(v);toast("تم تغيير الاسم ✓")},E:E,save:save,toast:toast,openDay:function(k){setDay(k);window.scrollTo(0,0)},askPin:function(cb){setAsk({kind:"confirm",cb:cb})},changePin:function(){setAsk({kind:"change"})},backupNow:backupNow,cycleFont:cycleFont,fontName:FS[fi][0]})),
+      day?h(DayPage,{E:E,day:day,save:save,toast:toast,askPin:function(cb){setAsk({kind:"confirm",cb:cb})},back:function(){setDay(null);window.scrollTo(0,0)}}):h(Home,{lockNow:function(){setLocked(true)},nm:nm,chName:function(){var v=prompt("اكتب اسمك:",nm);if(v===null)return;v=v.trim();if(!v)return;lsSet(NAMEK,v);setNm(v);toast("تم تغيير الاسم ✓")},E:E,save:save,toast:toast,openDay:function(k){setDay(k);window.scrollTo(0,0)},askPin:function(cb){setAsk({kind:"confirm",cb:cb})},changePin:function(){setAsk({kind:"change"})},backupNow:backupNow,cycleFont:cycleFont,fontName:FS[fi][0]})),
     lockEl,
     (!locked&&!ask&&!nm)?h("div",{className:"wel",id:"nameAsk"},h("div",null,h("h2",null,"اكتب اسمك"),h("input",{id:"nameIn",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),h("button",{className:"btn g",id:"nameOk",type:"button",onClick:function(){var v=nmIn.trim();if(!v)return;lsSet(NAMEK,v);setNm(v)}},"تمام ✓"))):(!locked&&!ask&&wel)?h("div",{className:"wel",id:"welcome"},h("div",null,h("h2",null,"👋 أهلاً بيك"),h("p",null,"1️⃣ اضغط ",h("b",null,"➕ قبضت")," وسجّل المرتب."),h("p",null,"2️⃣ اضغط ",h("b",null,"☀️ النهارده")," علشان تفتح صفحة اليوم."),h("p",null,"3️⃣ اضغط على نوع المصروف (أكل، مواصلات...) واكتب المبلغ."),h("p",{style:{color:"var(--muted)",fontSize:".85em"}},"الباقي بيتحسب لوحده، وتقدر تشوف تقرير الشهر."),h("button",{className:"btn g",id:"welOk",type:"button",onClick:function(){lsSet(WEL,1);setWel(false)}},"فهمت ✓"))):null,
     toastObj?h("div",{className:"toast",id:"toast",key:toastObj.id},toastObj.m,toastObj.act?h("button",{type:"button",id:"undoBtn",className:"undo",onClick:function(){var f=toastObj.act.fn;setToastObj(null);f()}},toastObj.act.label):null):null)}
