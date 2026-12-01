@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3b4fc4">
+<meta name="theme-color" content="#0d1530">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>مصروف البيت</title>
@@ -131,6 +131,50 @@ textarea{height:100px;font-size:.75em}
 .lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
 .lite .glass{box-shadow:none!important}
 .rep-ln{padding:9px 4px;border-bottom:1px solid #e4e1d8;line-height:1.7;font-size:.95em}.rep-ln.inc{color:#0b8f69;font-weight:700}
+html{background:#0d1530}
+body{color:#e8ecff}:root{--ink:#e8ecff;--muted:#98a4d8;--accent:#6c8cff}
+.bg{background:linear-gradient(180deg,#0d1530,#121c40)!important}
+.glass{background:#18224a!important;border:1px solid #27346b!important;box-shadow:none!important;border-radius:22px}
+.top h1{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.greet{color:#cfd8ff}
+.pill{background:#18224a;color:#cfd8ff;border:1px solid #27346b}
+.balwrap{background:none!important;padding:0}
+.bal{border-radius:26px;background:linear-gradient(135deg,#3d5afe,#6a3df0 70%,#8a4dff)!important;padding:24px 18px;position:relative;overflow:hidden}
+.bal::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1);top:-60px;left:-50px}
+.bal::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08);bottom:-40px;right:-20px}
+.bal small,.bal b{position:relative;z-index:1}
+.sum div{border-radius:20px}
+.sum .in{background:linear-gradient(135deg,#0f6b4f,#14916a)!important;color:#d9ffef;border:0!important}
+.sum .out{background:linear-gradient(135deg,#9c2f45,#d04a5f)!important;color:#ffe3e8;border:0!important}
+.in b,.out b{color:#fff}
+.btn{border-radius:18px}
+.btn.l{background:#212d5e;color:#e8ecff}
+.btn.g{background:#14b17a}.btn.r{background:#e5546a}.btn.a{background:#4263eb}.btn.n{background:#34417a}
+.big{background:linear-gradient(135deg,#3d5afe,#6a3df0)!important}
+input,textarea{background:#0f1938;color:#fff;border:2px solid #2d3b78}
+.chip{background:#212d5e;color:#e8ecff}
+.inl{background:#121c40;border-color:#3b4a8f}
+.sec{color:#fff}.sub{color:#e8ecff;border-color:#2d3b78}
+.row,.cr,.rep-r,.rep-ln{border-color:#2a3668}
+.rep-ln{color:#dde3ff}.rep-ln.inc{color:#47e0a8}
+.ib{background:#212d5e;color:#fff}.ib.red{background:#4a2433;color:#ff8a9a}
+.back{color:#9db2ff}
+.note{background:#121c40}
+.daycard{color:#e8ecff}.daycard .l span{color:#47e0a8!important}
+.remind{background:#2b2a1a;border-color:#8a7a2c;color:#ffe9a8}
+.err{background:#3a1f2b;color:#ff9aa8}
+.donut{width:150px;height:150px;border-radius:50%;margin:10px auto}
+.donut-c{position:relative;width:150px;margin:6px auto}
+.donut-c i{position:absolute;inset:34px;border-radius:50%;background:#18224a}
+.leg{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;font-size:.92em}
+.leg u{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:8px;text-decoration:none}
+.rep-sec{color:#fff!important}
+.wel>div{background:#18224a;color:#fff}
+#showRep{background:#4263eb!important}
+
+body{font-size:clamp(20px,5.2vw,23px)}
+.btn{min-height:64px}.chip{min-height:54px}
+.wel h2{color:#fff}.wel input{margin-top:6px}
 </style>
 </head>
 <body>
@@ -559,6 +603,8 @@ function repNodes(R){return R.map(function(r,i){
   if(r.t==="title")return h("h2",{key:i,style:{margin:"0 0 6px"}},r.l);
   if(r.t==="kv")return h("div",{key:i,className:"rep-r kv"},h("span",null,r.l),h("b",{style:r.bold?{color:"#0b8f69",fontSize:"1.2em"}:null},ar(r.v)));
   if(r.t==="sec")return h("div",{key:i,className:"rep-sec",style:{background:r.k+"22",borderRight:"8px solid "+r.k,color:r.k}},h("span",null,r.l),h("span",null,ar(r.v)));
+  if(r.t==="h"&&r.l==="ملخص حسب القسم"){var S=R.filter(function(z){return z.t==="sec"}),T=0,acc=0,parts=[];S.forEach(function(z){T+=z.v});S.forEach(function(z){var a0=acc/T*360;acc+=z.v;parts.push(z.k+" "+a0+"deg "+(acc/T*360)+"deg")});
+    return h("div",{key:i},h("div",{className:"rep-t"},"توزيع المصروفات"),h("div",{className:"donut-c"},h("div",{className:"donut",style:{background:"conic-gradient("+parts.join(",")+")"}}),h("i",null)),S.map(function(z,j){return h("div",{key:j,className:"leg"},h("span",null,h("u",{style:{background:z.k}}),z.l),h("b",null,ar(z.v)+" ("+Math.round(z.v/T*100)+"%)"))}))}
   if(r.t==="h")return h("div",{key:i,className:"rep-t"},r.l);
   if(r.t==="ln")return h("div",{key:i,className:"rep-ln"+(r.inc?" inc":"")},r.l);
   return h("div",{key:i,className:"rep-r it"+r.lv},h("span",null,r.l),h("span",null,ar(r.v)))})}
@@ -713,11 +759,11 @@ function App(){
       h(Balance,{E:E,pop:pop%2===1&&false}),
       day?h(DayPage,{E:E,day:day,save:save,toast:toast,askPin:function(cb){setAsk({kind:"confirm",cb:cb})},back:function(){setDay(null);window.scrollTo(0,0)}}):h(Home,{nm:nm,chName:function(){var v=prompt("اكتب اسمك:",nm);if(v===null)return;v=v.trim();if(!v)return;lsSet(NAMEK,v);setNm(v);toast("تم تغيير الاسم ✓")},E:E,save:save,toast:toast,openDay:function(k){setDay(k);window.scrollTo(0,0)},askPin:function(cb){setAsk({kind:"confirm",cb:cb})},changePin:function(){setAsk({kind:"change"})},backupNow:backupNow,cycleFont:cycleFont,fontName:FS[fi][0]})),
     lockEl,
-    (!locked&&!ask&&!nm)?h("div",{className:"wel",id:"nameAsk"},h("div",null,h("h2",null,"👋 أهلاً بيك"),h("p",null,"اسمك إيه؟ هنقولك صباح الفل باسمك."),h("input",{id:"nameIn",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),h("button",{className:"btn g",id:"nameOk",type:"button",onClick:function(){var v=nmIn.trim();if(!v)return;lsSet(NAMEK,v);setNm(v)}},"تمام ✓"))):(!locked&&!ask&&wel)?h("div",{className:"wel",id:"welcome"},h("div",null,h("h2",null,"👋 أهلاً بيك"),h("p",null,"1️⃣ اضغط ",h("b",null,"➕ قبضت")," وسجّل المرتب."),h("p",null,"2️⃣ اضغط ",h("b",null,"☀️ النهارده")," علشان تفتح صفحة اليوم."),h("p",null,"3️⃣ اضغط على نوع المصروف (أكل، مواصلات...) واكتب المبلغ."),h("p",{style:{color:"var(--muted)",fontSize:".85em"}},"الباقي بيتحسب لوحده، وتقدر تشوف تقرير الشهر."),h("button",{className:"btn g",id:"welOk",type:"button",onClick:function(){lsSet(WEL,1);setWel(false)}},"فهمت ✓"))):null,
+    (!locked&&!ask&&!nm)?h("div",{className:"wel",id:"nameAsk"},h("div",null,h("h2",null,"اكتب اسمك"),h("input",{id:"nameIn",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),h("button",{className:"btn g",id:"nameOk",type:"button",onClick:function(){var v=nmIn.trim();if(!v)return;lsSet(NAMEK,v);setNm(v)}},"تمام ✓"))):(!locked&&!ask&&wel)?h("div",{className:"wel",id:"welcome"},h("div",null,h("h2",null,"👋 أهلاً بيك"),h("p",null,"1️⃣ اضغط ",h("b",null,"➕ قبضت")," وسجّل المرتب."),h("p",null,"2️⃣ اضغط ",h("b",null,"☀️ النهارده")," علشان تفتح صفحة اليوم."),h("p",null,"3️⃣ اضغط على نوع المصروف (أكل، مواصلات...) واكتب المبلغ."),h("p",{style:{color:"var(--muted)",fontSize:".85em"}},"الباقي بيتحسب لوحده، وتقدر تشوف تقرير الشهر."),h("button",{className:"btn g",id:"welOk",type:"button",onClick:function(){lsSet(WEL,1);setWel(false)}},"فهمت ✓"))):null,
     toastObj?h("div",{className:"toast",id:"toast",key:toastObj.id},toastObj.m):null)}
 ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
- </html>
+</html>
