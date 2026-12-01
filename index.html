@@ -50,7 +50,23 @@ input:focus,textarea:focus{outline:none;border-color:#1f5c46}
 .sub{background:none}
 .anim{animation:slide .25s ease-out}
 @keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.hide{display:none}
+.hide{display:none!important}
+.lock{position:fixed;top:0;left:0;right:0;bottom:0;background:#1f5c46;z-index:50;display:flex;align-items:center;justify-content:center;overflow:auto;color:#fff}
+.lbox{width:100%;max-width:380px;padding:20px;text-align:center}
+.ltitle{font-size:28px;font-weight:700}.lsub{font-size:18px;opacity:.9;margin-top:4px;min-height:28px}
+.dots{display:flex;justify-content:center;gap:14px;margin:22px 0;direction:ltr}
+.dot{width:22px;height:22px;border-radius:50%;border:3px solid #fff}.dot.on{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;direction:ltr;justify-items:center}
+.pad button{width:78px;height:78px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:32px;cursor:pointer}
+.pad button:active{background:rgba(255,255,255,.4)}
+.lerr{min-height:30px;margin-top:14px;font-size:20px;font-weight:700;color:#ffd7d2}
+.lbtn{margin-top:12px;border:0;background:none;color:#fff;font:inherit;font-size:18px;text-decoration:underline;cursor:pointer;padding:10px}
+.lpanel{background:rgba(255,255,255,.12);border-radius:16px;padding:16px;font-size:19px;text-align:right}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.err{background:#f6dcd9;color:#a3342b;border-radius:12px;padding:12px;margin-top:12px;font-weight:700;font-size:20px;text-align:center}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.lockb{border:0;background:#e4dcc9;border-radius:12px;font:inherit;font-size:17px;padding:8px 14px;cursor:pointer}
 .empty{text-align:center;color:#7a7466;padding:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#26231e;color:#fff;padding:14px 22px;border-radius:14px;font-size:19px;opacity:0;transition:all .3s;pointer-events:none;max-width:92%;text-align:center;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -59,8 +75,8 @@ textarea{height:110px;font-size:15px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>مصروف البيت</h1>
+<div class="wrap hide" id="app">
+<div class="topbar"><h1 style="margin:6px 0 12px">مصروف البيت</h1><button class="lockb" id="lockNow" type="button">🔒 قفل</button></div>
 <div id="bal" class="bal"><small>المتبقي معاك</small><b id="balv">0</b><small>جنيه</small><div class="warn" id="warn"></div></div>
 <div class="sum"><div class="in">إجمالي الدخل<b id="tin">0</b></div><div class="out">إجمالي المصروف<b id="tout">0</b></div></div>
 <div id="home">
@@ -71,6 +87,7 @@ textarea{height:110px;font-size:15px}
 <button class="btn g" id="addI" type="button">أضف للرصيد</button></div>
 <div class="card"><h2>يوم جديد</h2><label>التاريخ</label><input id="nd" type="date"><button class="btn r" id="openD" type="button">افتح صفحة اليوم</button></div>
 <div id="days"></div>
+<div class="card"><h2>الرقم السري</h2><button class="btn n" id="chPin" type="button">تغيير الرقم السري</button></div>
 <div class="card"><h2>نسخة احتياطية</h2>
 <div style="font-size:17px;color:#5b564b">احفظ نسخة من حساباتك عشان لو الموبايل اتغير أو المتصفح اتمسح.</div>
 <div class="btns"><button class="btn half g" id="bkCopy" type="button">انسخ البيانات</button><button class="btn half n" id="bkFile" type="button">حمّل ملف</button></div>
@@ -82,6 +99,10 @@ textarea{height:110px;font-size:15px}
 </div>
 <div id="dayv" class="hide"></div>
 </div>
+<div id="lock" class="lock hide"><div class="lbox"><div class="ltitle" id="lt"></div><div class="lsub" id="ls"></div>
+<div id="lpin"><div class="dots" id="dots"></div><div class="pad" id="pad"></div><div class="lerr" id="lerr"></div><button class="lbtn" id="lforgot" type="button">نسيت الرقم السري؟</button><button class="lbtn hide" id="lcancel" type="button">إلغاء</button></div>
+<div id="lfg" class="hide"><div class="lpanel">لو نسيت الرقم السري مفيش طريقة تفتح بيها من غير الرقم.<br>الحل إنك تمسح كل البيانات وتبدأ من جديد.<br><b>لو كنت واخد نسخة احتياطية</b> (من قسم النسخة الاحتياطية) تقدر ترجعها بعد ما تعمل رقم جديد.</div><button class="btn r" id="lwipe" type="button">امسح كل البيانات وابدأ من جديد</button><button class="lbtn" id="lback" type="button">رجوع</button></div>
+</div></div>
 <div id="toast" class="toast"></div>
 <script>
 var SECS=[{n:"مصاريف الشغل",k:"#2b6cb0",c:["مواصلات","أكل","مشاريب"]},{n:"مصاريف منزلية",k:"#b7791f",c:["مصاريف البيت","المصنع - حسن","المصنع - عمر","المصنع - أم حسن"]},{n:"مصاريف مدرسية",k:"#6b46c1",c:["مصاريف مدرسية"]},{n:"مصاريف طوارئ",k:"#c53030",c:["مصاريف طوارئ"]},{n:"فواتير",k:"#2c7a7b",c:["انبوبة","مياه","كهرباء","إنترنت"]}];
@@ -97,7 +118,10 @@ function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥�
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function dayName(s){var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()]+" "+(+p[2])+"/"+(+p[1])+"/"+p[0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},2600)}
+function toast(m,ms){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},ms||2600)}
+function okList(L){var m={};L.forEach(function(x){m[x.d]=(m[x.d]||0)+(x.t==="i"?x.a:-x.a)});var run=0,ks=Object.keys(m).sort();for(var i=0;i<ks.length;i++){run+=m[ks[i]];if(run<-0.0001)return false}return true}
+function availFrom(L,d){var m={},base=0;L.forEach(function(x){var v=x.t==="i"?x.a:-x.a;if(x.d<=d)base+=v;else m[x.d]=(m[x.d]||0)+v});var run=base,mn=base,ks=Object.keys(m).sort();for(var i=0;i<ks.length;i++){run+=m[ks[i]];if(run<mn)mn=run}return Math.max(0,mn)}
+function noMoney(av){return av>0?"مفيش فلوس كفاية، المتبقي "+ar(av)+" جنيه":"مفيش فلوس"}
 function sums(upTo){var i=0,o=0;E.forEach(function(x){if(upTo===undefined||x.d<=upTo){if(x.t==="i")i+=x.a;else o+=x.a}});return{i:i,o:o,b:i-o}}
 function updTop(pop){var t=sums();$("balv").textContent=ar(t.b);$("tin").textContent=ar(t.i);$("tout").textContent=ar(t.o);
   var cls="bal",w="";if(t.b<0){cls+=" neg";w="⚠ الرصيد بالسالب"}else if(t.i>0&&t.b<=t.i*0.2){cls+=" low";w="⚠ الرصيد قرب يخلص"}
@@ -134,7 +158,7 @@ function renderDay(pop){
   });
   h+='<div class="cr" style="border:0;font-size:24px;margin-top:6px"><b>المتبقي آخر اليوم</b><b style="color:'+(left<0?'#a3342b':'#1f5c46')+'">'+ar(left)+' جنيه</b></div></div>';
   var ed=EDIT?E.filter(function(x){return x.id===EDIT})[0]:null;
-  h+='<div class="card'+(ed?' editing':'')+'" id="frm"><h2>'+(ed?'✎ تعديل مصروف':'صرفت إيه؟')+'</h2><div id="cats">'+SECS.map(function(sc){return '<div class="secl" style="color:'+sc.k+'">'+sc.n+'</div><div class="chips">'+sc.c.map(function(c){var i=CATS.indexOf(c),on=c===cat;return '<button type="button" class="chip" data-i="'+i+'" style="border-color:'+sc.k+(on?';background:'+sc.k+';color:#fff':'')+'">'+esc(c)+'</button>'}).join("")+'</div>'}).join("")+'</div><label>المبلغ (جنيه)</label><input id="ea" inputmode="decimal" placeholder="مثلاً 50"><label>ملاحظة (اختياري)</label><input id="en" placeholder="مثلاً بنزين"><button class="btn r" id="addE" type="button">'+(ed?'احفظ التعديل':'سجّل المصروف')+'</button>'+(ed?'<button class="btn l" id="cancelE" type="button">إلغاء التعديل</button>':'')+'</div>';
+  h+='<div class="card'+(ed?' editing':'')+'" id="frm"><h2>'+(ed?'✎ تعديل مصروف':'صرفت إيه؟')+'</h2><div id="cats">'+SECS.map(function(sc){return '<div class="secl" style="color:'+sc.k+'">'+sc.n+'</div><div class="chips">'+sc.c.map(function(c){var i=CATS.indexOf(c),on=c===cat;return '<button type="button" class="chip" data-i="'+i+'" style="border-color:'+sc.k+(on?';background:'+sc.k+';color:#fff':'')+'">'+esc(c)+'</button>'}).join("")+'</div>'}).join("")+'</div><label>المبلغ (جنيه)</label><input id="ea" inputmode="decimal" placeholder="مثلاً 50"><label>ملاحظة (اختياري)</label><input id="en" placeholder="مثلاً بنزين"><div id="ferr"></div><button class="btn r" id="addE" type="button">'+(ed?'احفظ التعديل':'سجّل المصروف')+'</button>'+(ed?'<button class="btn l" id="cancelE" type="button">إلغاء التعديل</button>':'')+'</div>';
   h+='<div class="card"><h2>تفاصيل اليوم</h2>'+(d.length?d.slice().reverse().map(function(x){return '<div class="row"><div class="t">'+(x.t==="i"?'قبض':esc(x.c))+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div><div class="a '+x.t+'">'+(x.t==="i"?'+':'−')+ar(x.a)+'</div><button class="ib" type="button" data-edit="'+x.id+'" aria-label="تعديل">✎</button><button class="ib red" type="button" data-id="'+x.id+'" aria-label="مسح">×</button></div>'}).join(""):'<div class="empty">مفيش حاجة متسجلة في اليوم ده.</div>')+'</div>';
   $("dayv").innerHTML=h;ANIM=null;
   $("ea").value=DRAFT.a;$("en").value=DRAFT.n;
@@ -142,7 +166,10 @@ function renderDay(pop){
   $("cats").onclick=function(e){var n=e.target;while(n&&n!==this&&n.getAttribute("data-i")===null)n=n.parentNode;var i=n&&n.getAttribute&&n.getAttribute("data-i");if(i!==null&&i!==undefined){cat=CATS[i];renderDay()}};
   if($("cancelE"))$("cancelE").onclick=function(){EDIT=null;DRAFT={a:"",n:""};renderDay()};
   $("addE").onclick=function(){var a=num($("ea").value);if(!(a>0)){$("ea").style.borderColor="#a3342b";$("ea").focus();toast("اكتب المبلغ الأول");return}
-    var nt=$("en").value.trim();
+    var nt=$("en").value.trim(),L,rest;
+    if(EDIT){rest=E.filter(function(x){return x.id!==EDIT});L=rest.concat([{id:EDIT,t:"o",a:a,c:cat,n:nt,d:cur}])}
+    else{rest=E;L=E.concat([{id:0,t:"o",a:a,c:cat,n:nt,d:cur}])}
+    if(!okList(L)){var m=noMoney(availFrom(rest,cur));$("ferr").innerHTML='<div class="err">'+m+'</div>';toast(m,4000);return}
     if(EDIT){E.forEach(function(x){if(x.id===EDIT){x.a=a;x.c=cat;x.n=nt}});EDIT=null;DRAFT={a:"",n:""};save();renderDay(true);toast("تم حفظ التعديل ✓")}
     else{E.push({id:Date.now()+Math.floor(Math.random()*1000),t:"o",a:a,c:cat,n:nt,d:cur});DRAFT={a:"",n:""};save();renderDay(true);toast("تم تسجيل "+ar(a)+" جنيه ("+cat+") ✓")}};
 }
@@ -153,10 +180,10 @@ $("dayv").onclick=function(e){var n=e.target;
   var ed=n.getAttribute("data-edit");
   if(ed){var x=E.filter(function(y){return String(y.id)===ed})[0];if(!x)return;
     if(x.t==="o"){EDIT=x.id;cat=CATS.indexOf(x.c)>-1?x.c:CATS[0];DRAFT={a:String(x.a),n:x.n||""};renderDay();var f=$("frm");if(f&&f.scrollIntoView)f.scrollIntoView({behavior:"smooth",block:"start"})}
-    else{var v=prompt("المبلغ الجديد:",x.a);if(v===null)return;var a=num(v);if(!(a>0)){toast("المبلغ غير صحيح");return}var nt=prompt("ملاحظة:",x.n||"");x.a=a;if(nt!==null)x.n=nt.trim();save();renderDay(true);toast("تم حفظ التعديل ✓")}
+    else{var v=prompt("المبلغ الجديد:",x.a);if(v===null)return;var a=num(v);if(!(a>0)){toast("المبلغ غير صحيح");return}var L=E.map(function(y){return y.id===x.id?{id:y.id,t:y.t,a:a,c:y.c,n:y.n,d:y.d}:y});if(!okList(L)){toast("مينفعش تقلل الدخل ده، لأن فلوسه اتصرفت",4000);return}var nt=prompt("ملاحظة:",x.n||"");x.a=a;if(nt!==null)x.n=nt.trim();save();renderDay(true);toast("تم حفظ التعديل ✓")}
     return}
   var id=n.getAttribute("data-id");
-  if(n.getAttribute("data-sure")===id){E=E.filter(function(x){return String(x.id)!==id});if(String(EDIT)===id)EDIT=null;save();renderDay(true);toast("تم المسح")}
+  if(n.getAttribute("data-sure")===id){var L2=E.filter(function(x){return String(x.id)!==id});if(!okList(L2)){toast("مينفعش تمسح الدخل ده، لأن فلوسه اتصرفت",4000);renderDay();return}E=L2;if(String(EDIT)===id)EDIT=null;save();renderDay(true);toast("تم المسح")}
   else{n.setAttribute("data-sure",id);n.textContent="متأكد؟";n.style.fontSize="17px";n.style.minWidth="80px";setTimeout(function(){if(n.parentNode&&n.getAttribute("data-sure")===id)renderDay()},3000)}};
 $("days").onclick=function(e){var n=e.target;while(n&&n!==this&&!n.getAttribute("data-d"))n=n.parentNode;if(n&&n.getAttribute&&n.getAttribute("data-d"))openDay(n.getAttribute("data-d"))};
 $("addI").onclick=function(){var a=num($("ia").value);if(!(a>0)){$("ia").style.borderColor="#a3342b";$("ia").focus();toast("اكتب المبلغ الأول");return}
@@ -171,10 +198,43 @@ $("bkFile").onclick=function(){try{var b=new Blob([backupText()],{type:"applicat
 $("bkPick").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("bkText").value=r.result;toast("الملف اتقرا، دوس استرجع")};r.readAsText(f)};
 var sureR=false;
 $("bkRestore").onclick=function(){var b=$("bkRestore");
-  if(!sureR){try{var o=JSON.parse($("bkText").value);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr)||arr.some(function(x){return !(x&&typeof x.a==="number"&&x.d&&(x.t==="i"||x.t==="o"))}))throw 0;}catch(e){toast("النص مش نسخة صحيحة");return}
+  if(!sureR){try{var o=JSON.parse($("bkText").value);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr)||arr.some(function(x){return !(x&&typeof x.a==="number"&&x.d&&(x.t==="i"||x.t==="o"))}))if(!okList(arr))throw 1;}catch(e){toast(e===1?"النسخة دي رصيدها بالسالب، مش هينفع":"النص مش نسخة صحيحة",3500);return}
     sureR=true;b.textContent="متأكد؟ ده هيبدّل كل البيانات الحالية";b.className="btn r";setTimeout(function(){sureR=false;b.textContent="استرجع من النص";b.className="btn l"},5000);return}
   var o=JSON.parse($("bkText").value);E=Array.isArray(o)?o:o.data;save();sureR=false;b.textContent="استرجع من النص";b.className="btn l";renderHome(true);toast("تم الاسترجاع ✓")};
-$("id").value=today();$("nd").value=today();renderHome();
+
+var PK="masrofy.pin",PINREC=null,LM="",buf="",tmp="",fails=0,lockUntil=0,wipeSure=false;
+try{PINREC=JSON.parse(localStorage.getItem(PK))}catch(e){PINREC=null}
+function rnd(){var a="";for(var i=0;i<16;i++)a+=Math.floor(Math.random()*16).toString(16);return a}
+function fbHash(p,salt){var h=5381;var t=salt+":"+p;for(var r=0;r<5000;r++){for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;t=h+":"+salt}return String(h)}
+function hashPin(p,salt,m){if(m==="p"&&window.crypto&&crypto.subtle&&window.TextEncoder){var en=new TextEncoder();return crypto.subtle.importKey("raw",en.encode(p),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:en.encode(salt),iterations:100000,hash:"SHA-256"},k,256)}).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}return Promise.resolve(fbHash(p,salt))}
+function setPin(p){var salt=rnd(),m=(window.crypto&&crypto.subtle&&window.TextEncoder)?"p":"f";return hashPin(p,salt,m).then(function(h){PINREC={s:salt,h:h,m:m};try{localStorage.setItem(PK,JSON.stringify(PINREC))}catch(e){}})}
+function verify(p){return hashPin(p,PINREC.s,PINREC.m).then(function(h){return h===PINREC.h})}
+var TT={setup1:["اعمل رقم سري","اكتب 5 أرقام هتفتح بيها التطبيق"],setup2:["اكتب الرقم تاني","للتأكيد"],enter:["اكتب الرقم السري",""],chOld:["الرقم السري الحالي","اكتبه الأول"],chNew1:["الرقم السري الجديد","اكتب 5 أرقام"],chNew2:["اكتب الجديد تاني","للتأكيد"]};
+function drawLock(err){var t=TT[LM];$("lt").textContent=t[0];$("ls").textContent=t[1];
+  var d="";for(var i=0;i<5;i++)d+='<span class="dot'+(i<buf.length?' on':'')+'"></span>';$("dots").innerHTML=d;
+  $("lerr").textContent=err||"";$("lforgot").className="lbtn"+(LM==="enter"?"":" hide");$("lcancel").className="lbtn"+(LM.indexOf("ch")===0?"":" hide")}
+function lockShow(mode,err){LM=mode;buf="";tmp="";wipeSure=false;$("lock").className="lock";$("app").className="wrap hide";$("lpin").className="";$("lfg").className="hide";drawLock(err)}
+function unlock(){$("lock").className="lock hide";$("app").className="wrap";buf="";window.scrollTo(0,0)}
+function bad(m,mode){$("dots").className="dots shake";setTimeout(function(){$("dots").className="dots";if(mode){LM=mode}buf="";tmp=mode==="setup1"?"":tmp;drawLock(m)},400)}
+function submitPin(){var p=buf;
+  if(LM==="setup1"){tmp=p;LM="setup2";buf="";drawLock()}
+  else if(LM==="setup2"){if(p===tmp)setPin(p).then(function(){fails=0;unlock();toast("تم عمل الرقم السري ✓")});else bad("الرقمين مش زي بعض، ابدأ تاني","setup1")}
+  else if(LM==="enter"){if(Date.now()<lockUntil){bad("استنى شوية وجرّب تاني");return}
+    verify(p).then(function(ok){if(ok){fails=0;unlock()}else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;bad("غلط كتير، استنى 30 ثانية")}else bad("الرقم غلط")}})}
+  else if(LM==="chOld"){verify(p).then(function(ok){if(ok){LM="chNew1";buf="";drawLock()}else bad("الرقم غلط")})}
+  else if(LM==="chNew1"){tmp=p;LM="chNew2";buf="";drawLock()}
+  else if(LM==="chNew2"){if(p===tmp)setPin(p).then(function(){unlock();toast("تم تغيير الرقم السري ✓")});else bad("الرقمين مش زي بعض، ابدأ تاني","chNew1")}}
+(function(){var k="";[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(function(x){k+=x===""?'<span></span>':'<button type="button" data-k="'+(x==="⌫"?"b":x)+'">'+x+'</button>'});$("pad").innerHTML=k})();
+$("pad").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(k===null||k===undefined)return;
+  if(k==="b"){buf=buf.slice(0,-1);drawLock();return}if(buf.length>=5)return;buf+=k;drawLock();if(buf.length===5)setTimeout(submitPin,150)};
+$("lforgot").onclick=function(){$("lpin").className="hide";$("lfg").className="";$("lt").textContent="نسيت الرقم؟";$("ls").textContent="";wipeSure=false;$("lwipe").textContent="امسح كل البيانات وابدأ من جديد";};
+$("lback").onclick=function(){lockShow("enter")};
+$("lwipe").onclick=function(){if(!wipeSure){wipeSure=true;$("lwipe").textContent="متأكد؟ كل الحسابات هتتمسح";return}
+  E=[];save();try{localStorage.removeItem(PK)}catch(e){}PINREC=null;OPEN={};cur=null;goHome();lockShow("setup1")};
+$("lcancel").onclick=function(){unlock()};
+$("chPin").onclick=function(){$("app").className="wrap hide";lockShow("chOld")};
+$("lockNow").onclick=function(){lockShow("enter")};
+$("id").value=today();$("nd").value=today();renderHome();lockShow(PINREC?"enter":"setup1");
 </script>
 </body>
 </html>
