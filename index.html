@@ -115,6 +115,21 @@ textarea{height:100px;font-size:.75em}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .boot{padding:40px 20px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* performance overrides */
+.bg{background:radial-gradient(60vmax 60vmax at 15% 10%,#cdeaf0 0%,transparent 70%),radial-gradient(55vmax 55vmax at 90% 95%,#e9d9f7 0%,transparent 70%),linear-gradient(160deg,#dcf0f3 0%,#e4e6fb 52%,#fbe8ee 100%)}
+.blob{display:none!important}
+.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.88)!important;box-shadow:0 1px 6px rgba(60,70,150,.1)!important}
+.balwrap{animation:none!important;background:linear-gradient(135deg,#4c6ef5,#12b886 45%,#f59f00 75%,#f0605d)!important}
+.btn{box-shadow:none!important;transition:transform .12s!important}
+.btn.l,.pill{box-shadow:none!important}
+.lock::before,.lock::after{display:none!important}
+.pad button,.lpanel,.wel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.greet .gi{animation:none!important}
+.card{animation-duration:.25s!important}
+.daycard,.card,.glass{contain:layout paint}
+.lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
+.lite .glass{box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -439,6 +454,9 @@ function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
 if(!lsGet(SINCE))lsSet(SINCE,Date.now());
 function initData(){var d=load(DK,[]);if(!Array.isArray(d))d=[];if(!lsGet("masrofy2.migrated")){var v1=load("masrofy.v1",[]);if(Array.isArray(v1)&&v1.length){var ids={};d.forEach(function(x){ids[x.id]=1});v1.forEach(function(x){if(x&&!ids[x.id])d.push(x)});store(DK,d)}lsSet("masrofy2.migrated",1)}return d}
 function initPin(){var r=load(PK,null);if(!r){var o=load("masrofy.pin",null);if(o&&o.s&&o.h){r=o;store(PK,r)}}return r}
+var SES="masrofy2.unl";
+function touchSes(){try{sessionStorage.setItem(SES,String(Date.now()))}catch(e){}}
+function sessionOk(){try{var t=+sessionStorage.getItem(SES);return t>0&&Date.now()-t<30*60000&&!!(load(PK,null)||load("masrofy.pin",null))}catch(e){return false}}
 function markBackup(){lsSet(LBK,Date.now())}
 function ar(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:2})}
 function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace("٫",".").replace("،","").replace(/,/g,"");return parseFloat(s)}
@@ -459,11 +477,16 @@ function makePin(p){var salt=rnd(),m=CAN?"p":"f";return hashPin(p,salt,m).then(f
 function checkPin(rec,p){return hashPin(p,rec.s,rec.m).then(function(hh){return hh===rec.h})}
 
 /* ---------- animated number ---------- */
-function Num(props){var v=props.value,st=useState(v),shown=st[0],set=st[1],ref=useRef(v);
-  useEffect(function(){var from=ref.current,to=v,t0=performance.now(),raf;if(from===to)return;
-    function step(t){var p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3);var cur=from+(to-from)*e;ref.current=cur;set(cur);if(p<1)raf=requestAnimationFrame(step);else{ref.current=to;set(to)}}
-    raf=requestAnimationFrame(step);return function(){cancelAnimationFrame(raf)}},[v]);
-  return h("b",{id:props.id},ar(Math.round(shown*100)/100))}
+function fmt(n){return ar(Math.round(n*100)/100)}
+var LITEPREF=null;try{LITEPREF=localStorage.getItem("masrofy2.lite")}catch(e){}
+var LITE=LITEPREF==="1"||(LITEPREF!=="0"&&((window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)));
+if(LITE)document.documentElement.className+=" lite";
+function Num(props){var v=props.value,ref=useRef(v),el=useRef(null);
+  useEffect(function(){var from=ref.current,to=v,raf,t0=performance.now(),lastT=0;if(from===to)return;
+    if(LITE||!el.current){ref.current=to;if(el.current)el.current.textContent=fmt(to);return}
+    function step(t){if(t-lastT<33&&t-t0<600){raf=requestAnimationFrame(step);return}lastT=t;var p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3),cur=p<1?Math.round(from+(to-from)*e):to;ref.current=cur;el.current.textContent=fmt(cur);if(p<1)raf=requestAnimationFrame(step)}
+    raf=requestAnimationFrame(step);return function(){cancelAnimationFrame(raf);ref.current=to}},[v]);
+  return h("b",{id:props.id,ref:el},fmt(v))}
 
 /* ---------- lock screen (also used to ask the PIN for sensitive actions) ---------- */
 var TT={s1:["اعمل رقم سري","اكتب 6 أرقام هتفتح بيها التطبيق"],s2:["اكتب الرقم تاني","للتأكيد"],enter:["اكتب الرقم السري",""],old:["الرقم السري الحالي","اكتبه الأول"],n1:["الرقم السري الجديد","اكتب 6 أرقام"],n2:["اكتب الجديد تاني","للتأكيد"],clr:["اكتب الرقم السري","علشان تكمّل"]};
@@ -494,7 +517,8 @@ function Lock(p){ // p.mode: setup | enter | change | confirm
     (p.mode==="change"||p.mode==="confirm")?h("button",{className:"lbtn",id:"lcancel",type:"button",onClick:p.onCancel},"إلغاء"):null))}
 
 /* ---------- small pieces ---------- */
-function Collapse(p){return h("div",{className:"collapse"+(p.open?" open":"")},h("div",{className:"collapse-in"},p.children))}
+function Collapse(p){var a=useState(!!p.open),mt=a[0],setMt=a[1];useEffect(function(){if(p.open){setMt(true);return}var t=setTimeout(function(){setMt(false)},350);return function(){clearTimeout(t)}},[p.open]);
+  return h("div",{className:"collapse"+(p.open?" open":"")},h("div",{className:"collapse-in"},(p.open||mt)?p.children:null))}
 function Balance(p){var t=sums(p.E),low=t.i>0&&t.b<=t.i*0.2;
   return h("div",null,
     h("div",{className:"balwrap"},h("div",{className:"bal"+(low?" low":"")+(p.pop?" pop":""),id:"bal"},h("small",null,"المتبقي معاك"),h(Num,{value:t.b,id:"balv"}),h("small",null,"جنيه"),low?h("div",{className:"warn"},"⚠ الرصيد قرب يخلص"):null)),
@@ -635,8 +659,13 @@ function DayPage(p){var E=p.E,k=p.day;
 function Greeting(){var a=useState(new Date().getHours()),hr=a[0],set=a[1];useEffect(function(){var t=setInterval(function(){set(new Date().getHours())},60000);return function(){clearInterval(t)}},[]);
   var ic=hr<5?"🌙":hr<14?"☀️":hr<18?"🌤️":"🌙",tx=hr<14?"صباح الفل يا أبو حسن":"مساء الفل يا أبو حسن";
   return h("div",{className:"greet",id:"greet"},h("span",{className:"gi"},ic),h("span",null,tx))}
+var DayCard=React.memo(function(p){var k=p.k;return h("button",{type:"button",className:"glass daycard","data-d":k,onClick:function(){p.openDay(k)}},h("div",{className:"l"},h("b",null,dayName(k)),h("span",{style:{color:"#0b8f69",fontWeight:700}},ar(p.left)+" جنيه ‹")),h("div",{className:"m"},"صرفت "+ar(p.o)+(p.i?" • قبضت "+ar(p.i):"")))});
+var DayList=React.memo(function(p){var E=p.E,a=useState(30),lim=a[0],setLim=a[1];
+  var rows=React.useMemo(function(){var by={};E.forEach(function(x){var r=by[x.d]||(by[x.d]={i:0,o:0});if(x.t==="i")r.i+=x.a;else r.o+=x.a});var ks=Object.keys(by).sort(),run=0,out=[];ks.forEach(function(k){run+=by[k].i-by[k].o;out.push({k:k,i:by[k].i,o:by[k].o,left:run})});return out.reverse()},[E]);
+  if(!rows.length)return h("div",{className:"glass card empty"},"لسه مفيش أيام.",h("br"),"سجّل المرتب وبعدين افتح صفحة يوم.");
+  return h("div",null,rows.slice(0,lim).map(function(r){return h(DayCard,{key:r.k,k:r.k,i:r.i,o:r.o,left:r.left,openDay:p.openDay})}),rows.length>lim?h("button",{className:"btn l",id:"moreDays",type:"button",onClick:function(){setLim(lim+30)}},"⬇ عرض أيام أقدم ("+(rows.length-lim)+")"):null)});
 function Home(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=useState(false),showClr=b[0],setShowClr=b[1],rp=useState(false),showRep=rp[0],setShowRep=rp[1],c=useState(""),ia=c[0],setIa=c[1],d=useState(""),inn=d[0],setIn=d[1],e=useState(today()),idt=e[0],setId=e[1],f=useState(today()),nd=f[0],setNd=f[1],tk=useState(0),setTick=tk[1];
-  var keys={};E.forEach(function(x){keys[x.d]=1});var ks=Object.keys(keys).sort().reverse();
+  
   
   function addInc(){var v=num(ia);if(!(v>0)){p.toast("اكتب المبلغ الأول");return}p.askPin(function(){p.save(E.concat([{id:uid(),t:"i",a:v,c:"",n:inn.trim(),d:idt||today()}]));setIa("");setIn("");setShowInc(false);p.toast("تم إضافة "+ar(v)+" جنيه للرصيد ✓")})}
   var last=+(lsGet(LBK)||lsGet(SINCE)||Date.now()),needBk=E.length>0&&Date.now()-last>7*86400000;
@@ -649,16 +678,17 @@ function Home(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=useS
     showInc?h("div",{className:"glass card"},h("h2",null,"قبضت كام؟"),h("label",null,"المبلغ (جنيه)"),h("input",{id:"ia",inputMode:"decimal",placeholder:"مثلاً 10000",autoFocus:true,value:ia,onChange:function(e){setIa(e.target.value)}}),h("label",null,"ملاحظة (اختياري)"),h("input",{id:"in",placeholder:"مثلاً المرتب",value:inn,onChange:function(e){setIn(e.target.value)}}),h("label",null,"التاريخ"),h("input",{id:"id",type:"date",value:idt,onChange:function(e){setId(e.target.value)}}),h("button",{className:"btn g",id:"addI",type:"button",onClick:addInc},"أضف للرصيد")):null,
     showClr?h(ClearPanel,{E:E,save:p.save,toast:p.toast,close:function(){setShowClr(false)},askPin:p.askPin,backup:p.backupNow}):null,
     h("div",{className:"glass card"},h("h2",null,"📅 يوم تاني"),h("label",null,"التاريخ"),h("input",{id:"nd",type:"date",value:nd,onChange:function(e){setNd(e.target.value)}}),h("button",{className:"btn a",id:"openD",type:"button",onClick:function(){p.openDay(nd||today())}},"📅 افتح صفحة اليوم")),
-    ks.length?ks.map(function(k){var o=0,i=0;E.filter(function(x){return x.d===k}).forEach(function(x){if(x.t==="i")i+=x.a;else o+=x.a});var left=sums(E,k).b;
-      return h("button",{key:k,type:"button",className:"glass daycard","data-d":k,onClick:function(){p.openDay(k)}},h("div",{className:"l"},h("b",null,dayName(k)),h("span",{style:{color:"#0b8f69",fontWeight:700}},ar(left)+" جنيه ‹")),h("div",{className:"m"},"صرفت "+ar(o)+(i?" • قبضت "+ar(i):"")))}):h("div",{className:"glass card empty"},"لسه مفيش أيام.",h("br"),"سجّل المرتب وبعدين افتح صفحة يوم."),
-    h("div",{className:"glass card"},h("h2",null,"🔠 حجم الخط"),h("button",{className:"btn l",id:"fontBtn",type:"button",onClick:p.cycleFont},"الحجم: "+p.fontName+" (اضغط للتغيير)")),
+    h(DayList,{E:E,openDay:p.openDay}),
+    h("div",{className:"glass card"},h("h2",null,"🔠 حجم الخط"),h("button",{className:"btn l",id:"fontBtn",type:"button",onClick:p.cycleFont},"الحجم: "+p.fontName+" (اضغط للتغيير)"),h("button",{className:"btn l",id:"liteBtn",type:"button",onClick:function(){lsSet("masrofy2.lite",LITE?"0":"1");location.reload()}},"⚡ وضع الأداء الخفيف: "+(LITE?"شغّال":"مقفول")+" (اضغط للتغيير)")),
     h("div",{className:"glass card"},h("h2",null,"🔐 الرقم السري"),h("button",{className:"btn n",id:"chPin",type:"button",onClick:p.changePin},"تغيير الرقم السري")),
     h(Backup,{E:E,save:p.save,toast:p.toast}))}
 
 /* ---------- app ---------- */
 function App(){
-  var a=useState(initData),E=a[0],setE=a[1],b=useState(initPin),rec=b[0],setRec=b[1],c=useState(true),locked=c[0],setLocked=c[1],d=useState(null),day=d[0],setDay=d[1],e=useState(null),toastObj=e[0],setToastObj=e[1],f=useState(null),ask=f[0],setAsk=f[1],g=useState(0),pop=g[0],setPop=g[1],fz=useState(function(){var i=+(lsGet(FNT)||0);return i>=0&&i<3?i:0}),fi=fz[0],setFi=fz[1],wl=useState(function(){return !lsGet(WEL)}),wel=wl[0],setWel=wl[1];
+  var a=useState(initData),E=a[0],setE=a[1],b=useState(initPin),rec=b[0],setRec=b[1],c=useState(function(){return !sessionOk()}),locked=c[0],setLockedRaw=c[1],d=useState(null),day=d[0],setDay=d[1],e=useState(null),toastObj=e[0],setToastObj=e[1],f=useState(null),ask=f[0],setAsk=f[1],g=useState(0),pop=g[0],setPop=g[1],fz=useState(function(){var i=+(lsGet(FNT)||0);return i>=0&&i<3?i:0}),fi=fz[0],setFi=fz[1],wl=useState(function(){return !lsGet(WEL)}),wel=wl[0],setWel=wl[1];
   var tref=useRef();
+  function setLocked(v){if(v){try{sessionStorage.removeItem(SES)}catch(e){}}else touchSes();setLockedRaw(v)}
+  useEffect(function(){var last=0;function act(){var n=Date.now();if(n-last>10000){last=n;touchSes()}}window.addEventListener("pointerdown",act,{passive:true});window.addEventListener("keydown",act);return function(){window.removeEventListener("pointerdown",act);window.removeEventListener("keydown",act)}},[]);
   function toast(m,ms){setToastObj({m:m,id:Date.now()});clearTimeout(tref.current);tref.current=setTimeout(function(){setToastObj(null)},ms||2600)}
   function save(L){setE(L);store(DK,L);setPop(function(x){return x+1})}
   function backupNow(){var t=backupText(E);markBackup();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("تم نسخ نسخة احتياطية ✓ الصقها في أي مكان واحتفظ بيها",3500)},function(){toast("النسخ مش شغال هنا، استخدم قسم النسخة الاحتياطية تحت")});else toast("استخدم قسم النسخة الاحتياطية تحت",3500)}
@@ -683,4 +713,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
-</html>
+ </html>
