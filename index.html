@@ -66,6 +66,13 @@ input:focus,textarea:focus{outline:none;border-color:#1f5c46}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .err{background:#f6dcd9;color:#a3342b;border-radius:12px;padding:12px;margin-top:12px;font-weight:700;font-size:20px;text-align:center}
 .topbar{display:flex;justify-content:space-between;align-items:center}
+.rep-r{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #eee7d6}
+.rep-r.kv b{font-size:1.05em}
+.rep-sec{display:flex;justify-content:space-between;padding:10px 12px;margin-top:10px;border-radius:12px;font-weight:700}
+.rep-r.it1{padding-right:22px}.rep-r.it2{padding-right:40px}
+.rep-t{font-weight:700;margin-top:16px;font-size:1.05em}
+.bkhead{display:flex;justify-content:space-between;align-items:center;cursor:pointer;width:100%;border:0;background:none;font:inherit;padding:0;text-align:right}
+@media print{body *{visibility:hidden}#repCard,#repCard *{visibility:visible}#repCard{position:absolute;top:0;left:0;right:0;box-shadow:none}#repCard .noprint{display:none!important}}
 .lockb{border:0;background:#e4dcc9;border-radius:12px;font:inherit;font-size:17px;padding:8px 14px;cursor:pointer}
 .empty{text-align:center;color:#7a7466;padding:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#26231e;color:#fff;padding:14px 22px;border-radius:14px;font-size:19px;opacity:0;transition:all .3s;pointer-events:none;max-width:92%;text-align:center;z-index:9}
@@ -81,6 +88,8 @@ textarea{height:110px;font-size:15px}
 <div class="sum"><div class="in">إجمالي الدخل<b id="tin">0</b></div><div class="out">إجمالي المصروف<b id="tout">0</b></div></div>
 <div id="home">
 <div class="btns" style="margin-top:12px"><button class="btn half g" id="showInc" type="button">➕ قبضت</button><button class="btn half r" id="showClr" type="button">🗑 مسح السجل</button></div>
+<button class="btn a" id="showRep" type="button" style="background:#2b6cb0">📊 تقرير الشهر</button>
+<div class="card hide" id="repCard"></div>
 <div class="card hide" id="incCard"><h2>قبضت كام؟</h2>
 <label>المبلغ (جنيه)</label><input id="ia" inputmode="decimal" placeholder="مثلاً 10000">
 <label>ملاحظة (اختياري)</label><input id="in" placeholder="مثلاً المرتب">
@@ -90,14 +99,14 @@ textarea{height:110px;font-size:15px}
 <div class="card"><h2>يوم جديد</h2><label>التاريخ</label><input id="nd" type="date"><button class="btn r" id="openD" type="button">افتح صفحة اليوم</button></div>
 <div id="days"></div>
 <div class="card"><h2>الرقم السري</h2><button class="btn n" id="chPin" type="button">تغيير الرقم السري</button></div>
-<div class="card"><h2>نسخة احتياطية</h2>
+<div class="card"><button class="bkhead" id="bkToggle" type="button"><h2 style="margin:0">نسخة احتياطية</h2><span id="bkArr">‹</span></button><div id="bkBody" class="hide">
 <div style="font-size:17px;color:#5b564b">احفظ نسخة من حساباتك عشان لو الموبايل اتغير أو المتصفح اتمسح.</div>
 <div class="btns"><button class="btn half g" id="bkCopy" type="button">انسخ البيانات</button><button class="btn half n" id="bkFile" type="button">حمّل ملف</button></div>
 <label>للاسترجاع: ألصق النص هنا أو اختار ملف</label>
 <textarea id="bkText" placeholder="النص المنسوخ بيظهر هنا"></textarea>
 <input id="bkPick" type="file" accept=".json,.txt,application/json,text/plain" style="margin-top:8px">
 <button class="btn l" id="bkRestore" type="button">استرجع من النص</button>
-</div>
+</div></div>
 </div>
 <div id="dayv" class="hide"></div>
 </div>
@@ -269,8 +278,59 @@ function doClear(){var sc=CLR.scope,L;
     if(net>0)L.push({id:Date.now(),t:"i",a:net,c:"",n:"رصيد مرحّل من شهر "+mlabel(sc),d:d});else if(net<0)L.push({id:Date.now(),t:"o",a:-net,c:"أخرى",n:"رصيد مرحّل من شهر "+mlabel(sc),d:d})}
   if(!okList(L)){toast("مينفعش تمسح الشهر ده لأنه هيبوّظ الرصيد. جرّب تمسح كل السجل",4500);CLR=null;renderClear();return}
   E=L;save();CLR=null;OPEN={};$("clrCard").className="card hide";renderHome(true);toast("تم المسح ✓ الرصيد دلوقتي "+ar(sums().b)+" جنيه",3500)}
-$("showInc").onclick=function(){var c=$("incCard");var open=c.className.indexOf("hide")>-1;c.className="card"+(open?"":" hide");if(open){$("clrCard").className="card hide";CLR=null;$("ia").focus();c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"start"})}};
-$("showClr").onclick=function(){var c=$("clrCard");var open=c.className.indexOf("hide")>-1;if(open){$("incCard").className="card hide";CLR={scope:null,pinOk:false,sure:false};c.className="card";renderClear();c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"start"})}else{CLR=null;c.className="card hide"}};
+$("showInc").onclick=function(){var c=$("incCard");var open=c.className.indexOf("hide")>-1;c.className="card"+(open?"":" hide");if(open){$("clrCard").className="card hide";$("repCard").className="card hide";CLR=null;$("ia").focus();c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"start"})}};
+$("showClr").onclick=function(){var c=$("clrCard");var open=c.className.indexOf("hide")>-1;if(open){$("incCard").className="card hide";$("repCard").className="card hide";CLR={scope:null,pinOk:false,sure:false};c.className="card";renderClear();c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"start"})}else{CLR=null;c.className="card hide"}};
+
+var REP=null;
+$("bkToggle").onclick=function(){var b=$("bkBody"),o=b.className.indexOf("hide")>-1;b.className=o?"":"hide";$("bkArr").textContent=o?"▾":"‹"};
+function repRows(k){var M=E.filter(function(x){return x.d.slice(0,7)===k}),inc=0,out=0,by={},before=0;
+  E.forEach(function(x){if(x.d.slice(0,7)<k)before+=x.t==="i"?x.a:-x.a});
+  M.forEach(function(x){if(x.t==="i")inc+=x.a;else{out+=x.a;by[x.c]=(by[x.c]||0)+x.a}});
+  var R=[{t:"title",l:"تقرير شهر "+mlabel(k)},{t:"kv",l:"رصيد أول الشهر",v:before},{t:"kv",l:"قبضت",v:inc},{t:"kv",l:"صرفت",v:out},{t:"kv",l:"المتبقي آخر الشهر",v:before+inc-out,bold:1}];
+  var secs=SECS.map(function(x){return x.n}).concat(["أخرى"]);
+  secs.forEach(function(sn){var tot=0;Object.keys(by).forEach(function(c){if(secOf(c)===sn)tot+=by[c]});if(!tot)return;
+    R.push({t:"sec",l:sn,v:tot,k:colOf(sn)});
+    if(sn==="مصاريف منزلية"){if(by["مصاريف البيت"])R.push({t:"it",l:"مصاريف البيت",v:by["مصاريف البيت"],lv:1});
+      var fac=["المصنع - حسن","المصنع - عمر","المصنع - أم حسن"],ft=0;fac.forEach(function(f){ft+=by[f]||0});
+      if(ft){R.push({t:"it",l:"مصاريف المصنع",v:ft,lv:1});fac.forEach(function(f){if(by[f])R.push({t:"it",l:f.replace("المصنع - ",""),v:by[f],lv:2})})}}
+    else Object.keys(by).forEach(function(c){if(secOf(c)===sn)R.push({t:"it",l:c,v:by[c],lv:1})})});
+  var big=M.filter(function(x){return x.t==="o"&&String(x.n).indexOf("رصيد مرحّل")!==0}).sort(function(a,b){return b.a-a.a}).slice(0,5);
+  if(big.length){R.push({t:"h",l:"أكبر المصروفات"});big.forEach(function(x,i){var p=x.d.split("-");R.push({t:"it",l:(i+1)+") "+x.c+(x.n?" ("+x.n+")":"")+" - "+(+p[2])+"/"+(+p[1]),v:x.a,lv:1})})}
+  return R}
+function repText(R){var o=[];R.forEach(function(r){if(r.t==="title")o.push("📊 "+r.l);else if(r.t==="kv")o.push(r.l+": "+ar(r.v)+" جنيه");else if(r.t==="sec")o.push("","▪ "+r.l+": "+ar(r.v)+" جنيه");else if(r.t==="h")o.push("","⭐ "+r.l+":");else o.push((/^\d\) /.test(r.l)?"   ":(r.lv===2?"      - ":"   - "))+r.l+": "+ar(r.v))});return o.join("\n")}
+function repHtml(R){return R.map(function(r){
+  if(r.t==="title")return '<h2 style="margin:0 0 6px">'+esc(r.l)+'</h2>';
+  if(r.t==="kv")return '<div class="rep-r kv"><span>'+esc(r.l)+'</span><b'+(r.bold?' style="color:#1f5c46;font-size:1.2em"':'')+'>'+ar(r.v)+'</b></div>';
+  if(r.t==="sec")return '<div class="rep-sec" style="background:'+r.k+'22;border-right:8px solid '+r.k+';color:'+r.k+'"><span>'+esc(r.l)+'</span><span>'+ar(r.v)+'</span></div>';
+  if(r.t==="h")return '<div class="rep-t">'+esc(r.l)+'</div>';
+  return '<div class="rep-r it'+r.lv+'"><span>'+esc(r.l)+'</span><span>'+ar(r.v)+'</span></div>'}).join("")}
+function repImage(R){var W=900,pad=40,y=0,rows=R.length,H=pad*2+rows*58+60,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,W,H);g.direction="rtl";y=pad+30;
+  R.forEach(function(r){
+    if(r.t==="title"){g.fillStyle="#1f5c46";g.font="bold 44px Tahoma,Arial,sans-serif";g.textAlign="right";g.fillText(r.l,W-pad,y);y+=70}
+    else if(r.t==="kv"){g.fillStyle="#26231e";g.font=(r.bold?"bold ":"")+"32px Tahoma,Arial,sans-serif";g.textAlign="right";g.fillText(r.l,W-pad,y);g.textAlign="left";g.fillText(ar(r.v),pad,y);y+=52}
+    else if(r.t==="sec"){y+=10;g.fillStyle=r.k+"22";g.fillRect(pad,y-36,W-2*pad,52);g.fillStyle=r.k;g.fillRect(W-pad-8,y-36,8,52);g.font="bold 32px Tahoma,Arial,sans-serif";g.textAlign="right";g.fillText(r.l,W-pad-24,y);g.textAlign="left";g.fillText(ar(r.v),pad+14,y);y+=56}
+    else if(r.t==="h"){y+=16;g.fillStyle="#26231e";g.font="bold 34px Tahoma,Arial,sans-serif";g.textAlign="right";g.fillText(r.l,W-pad,y);y+=52}
+    else{g.fillStyle="#5b564b";g.font="28px Tahoma,Arial,sans-serif";g.textAlign="right";g.fillText(r.l,W-pad-24-(r.lv-1)*28,y);g.textAlign="left";g.fillText(ar(r.v),pad+14,y);y+=46}});
+  var out=document.createElement("canvas");out.width=W;out.height=y+pad;out.getContext("2d").drawImage(cv,0,0);return out.toDataURL("image/png")}
+function renderRep(){var b=$("repCard"),ms=monthsList(),h="";
+  if(!E.length){b.innerHTML='<div class="empty">مفيش حاجة تتعمل لها تقرير.</div><button class="btn l" id="repClose" type="button">إغلاق</button>';$("repClose").onclick=function(){REP=null;b.className="card hide"};return}
+  h+='<div class="noprint"><h2>تقرير الشهر</h2><div style="font-size:18px;color:#5b564b">اختار الشهر:</div><div class="chips" style="margin:8px 0">';
+  ms.forEach(function(m){h+='<button type="button" class="chip'+(REP&&REP.k===m.k?" on":"")+'" data-rm="'+m.k+'" style="'+(REP&&REP.k===m.k?"background:#2b6cb0;color:#fff;border-color:#2b6cb0":"")+'">'+mlabel(m.k)+'</button>'});h+='</div></div>';
+  if(REP&&REP.k){var R=repRows(REP.k);h+='<div id="repBody">'+repHtml(R)+'</div>';
+    h+='<div class="noprint"><div class="btns"><button class="btn half g" id="repCopy" type="button">انسخ للواتساب</button><button class="btn half n" id="repShare" type="button">مشاركة</button></div><div class="btns"><button class="btn half l" id="repImg" type="button">احفظ كصورة</button><button class="btn half l" id="repPrint" type="button">طباعة / PDF</button></div><div id="repImgOut"></div></div>'}
+  h+='<button class="btn l noprint" id="repClose" type="button">إغلاق</button>';
+  b.innerHTML=h;
+  $("repClose").onclick=function(){REP=null;b.className="card hide"};
+  if(REP&&REP.k){var R2=repRows(REP.k),T=repText(R2);
+    $("repCopy").onclick=function(){var done=function(){toast("تم نسخ التقرير ✓ الصقه في الواتساب",3000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(done,function(){prompt("انسخ التقرير:",T)});else prompt("انسخ التقرير:",T)};
+    $("repShare").onclick=function(){if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);toast("المشاركة مش مدعومة هنا، اتنسخ التقرير بدلها ✓",3500)}};
+    $("repPrint").onclick=function(){window.print()};
+    $("repImg").onclick=function(){var u=repImage(R2);$("repImgOut").innerHTML='<div style="margin-top:12px;font-size:18px">الصورة جاهزة. اضغط عليها مطولاً واحفظها أو ابعتها.</div><img id="repImgEl" alt="تقرير" src="'+u+'" style="width:100%;border:2px solid #d9d2c1;border-radius:12px;margin-top:8px">';
+      try{var a=document.createElement("a");a.href=u;a.download="تقرير-"+REP.k+".png";document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){}}}
+}
+$("repCard").onclick=function(e){var n=e.target;while(n&&n!==this&&!(n.getAttribute&&n.getAttribute("data-rm")))n=n.parentNode;if(!n||n===this)return;REP={k:n.getAttribute("data-rm")};renderRep()};
+$("showRep").onclick=function(){var c=$("repCard"),open=c.className.indexOf("hide")>-1;if(open){$("incCard").className="card hide";$("clrCard").className="card hide";CLR=null;var ms=monthsList();REP={k:ms.length?ms[0].k:null};c.className="card";renderRep();c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"start"})}else{REP=null;c.className="card hide"}};
 
 $("id").value=today();$("nd").value=today();renderHome();lockShow(PINREC?"enter":"setup1");
 </script>
