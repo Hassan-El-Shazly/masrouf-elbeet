@@ -59,8 +59,10 @@ input:focus{outline:none;border-color:#1f5c46}
 <div id="dayv" class="hide"></div>
 </div>
 <script>
-var CATS=["مواصلات","أكل","مصاريف العيال","فواتير","بيت","أخرى"];
-var KEY="masrofy.v1",E=[],cat=CATS[0],cur=null;
+var SECS=[{n:"مصاريف الشغل",c:["مواصلات","أكل","مشاريب"]},{n:"مصاريف منزلية",c:["مصاريف البيت","المصنع - حسن","المصنع - عمر","المصنع - أم حسن"]},{n:"مصاريف مدرسية",c:["مصاريف مدرسية"]},{n:"مصاريف طوارئ",c:["مصاريف طوارئ"]},{n:"فواتير",c:["انبوبة","مياه","كهرباء","إنترنت"]}];
+var CATS=[];SECS.forEach(function(s){s.c.forEach(function(c){CATS.push(c)})});
+function secOf(c){for(var i=0;i<SECS.length;i++)if(SECS[i].c.indexOf(c)>-1)return SECS[i].n;return "أخرى"}
+var OPEN={};var KEY="masrofy.v1",E=[],cat=CATS[0],cur=null;
 try{E=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){E=[]}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
 function $(i){return document.getElementById(i)}
@@ -88,9 +90,19 @@ function renderDay(){
   h+='<div class="card"><h2>'+dayName(k)+'</h2>';
   h+='<div class="cr"><span>الرصيد من قبل اليوم</span><b>'+ar(prev)+'</b></div>';
   if(inc)h+='<div class="cr"><span>قبضت النهارده</span><b style="color:#1f5c46">+'+ar(inc)+'</b></div>';
-  Object.keys(by).forEach(function(c){h+='<div class="cr"><span>'+esc(c)+'</span><b style="color:#a3342b">−'+ar(by[c])+'</b></div>'});
+  var secs=SECS.map(function(x){return x.n}).concat(["أخرى"]);
+  function row(l,v,pad){return '<div class="cr" style="padding-right:'+pad+'px"><span>'+esc(l)+'</span><b style="color:#a3342b">−'+ar(v)+'</b></div>'}
+  function hdr(key,l,v,pad,bg){var o=OPEN[key];return '<button type="button" class="cr sec" data-sec="'+esc(key)+'" style="width:100%;font:inherit;cursor:pointer;border:0;text-align:right;'+(bg?'background:#f3efe6;border-radius:8px;margin-top:6px;':'background:none;border-bottom:1px solid #eee7d6;')+'padding-right:'+pad+'px"><b>'+(o?'▾ ':'‹ ')+esc(l)+'</b><b style="color:#a3342b">−'+ar(v)+'</b></button>'}
+  secs.forEach(function(sn){var tot=0;Object.keys(by).forEach(function(c){if(secOf(c)===sn)tot+=by[c]});if(!tot)return;
+    h+=hdr(sn,sn,tot,10,true);if(!OPEN[sn])return;
+    if(sn==="مصاريف منزلية"){
+      if(by["مصاريف البيت"])h+=row("مصاريف البيت",by["مصاريف البيت"],24);
+      var fac=["المصنع - حسن","المصنع - عمر","المصنع - أم حسن"],ft=0;fac.forEach(function(f){ft+=by[f]||0});
+      if(ft){h+=hdr("المصنع","مصاريف المصنع",ft,24,false);if(OPEN["المصنع"])fac.forEach(function(f){if(by[f])h+=row(f.replace("المصنع - ",""),by[f],40)})}
+    }else Object.keys(by).forEach(function(c){if(secOf(c)===sn)h+=row(c,by[c],24)});
+  });
   h+='<div class="cr" style="border:0;font-size:20px"><b>المتبقي آخر اليوم</b><b style="color:'+(left<0?'#a3342b':'#1f5c46')+'">'+ar(left)+' جنيه</b></div></div>';
-  h+='<div class="card"><h2>صرفت إيه؟</h2><div class="chips" id="cats">'+CATS.map(function(c,i){return '<button type="button" class="chip'+(c===cat?' on':'')+'" data-i="'+i+'">'+c+'</button>'}).join("")+'</div><label>المبلغ (جنيه)</label><input id="ea" inputmode="decimal" placeholder="مثلاً 50"><label>ملاحظة (اختياري)</label><input id="en" placeholder="مثلاً بنزين"><button class="btn r" id="addE" type="button">سجّل المصروف</button></div>';
+  h+='<div class="card"><h2>صرفت إيه؟</h2><div id="cats">'+SECS.map(function(sc){return '<div style="margin:8px 0 4px;font-size:14px;color:#5b564b;font-weight:700">'+sc.n+'</div><div class="chips">'+sc.c.map(function(c){var i=CATS.indexOf(c);return '<button type="button" class="chip'+(c===cat?' on':'')+'" data-i="'+i+'">'+esc(c)+'</button>'}).join("")+'</div>'}).join("")+'</div><label>المبلغ (جنيه)</label><input id="ea" inputmode="decimal" placeholder="مثلاً 50"><label>ملاحظة (اختياري)</label><input id="en" placeholder="مثلاً بنزين"><button class="btn r" id="addE" type="button">سجّل المصروف</button></div>';
   h+='<div class="card"><h2>تفاصيل اليوم</h2>'+(d.length?d.slice().reverse().map(function(x){return '<div class="row"><div class="t">'+(x.t==="i"?'قبض':esc(x.c))+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div><div class="a '+x.t+'">'+(x.t==="i"?'+':'−')+ar(x.a)+'</div><button class="del" type="button" data-id="'+x.id+'" aria-label="مسح">×</button></div>'}).join(""):'<div class="empty">مفيش حاجة متسجلة في اليوم ده.</div>')+'</div>';
   $("dayv").innerHTML=h;
   $("bk").onclick=goHome;
@@ -98,7 +110,7 @@ function renderDay(){
   $("addE").onclick=function(){var a=num($("ea").value);if(!(a>0)){$("ea").style.borderColor="#a3342b";$("ea").focus();return}
     E.push({id:Date.now()+Math.floor(Math.random()*1000),t:"o",a:a,c:cat,n:$("en").value.trim(),d:cur});save();renderDay()};
 }
-$("dayv").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id)return;
+$("dayv").onclick=function(e){var sc=e.target;while(sc&&sc!==this&&!(sc.getAttribute&&sc.getAttribute("data-sec")))sc=sc.parentNode;if(sc&&sc.getAttribute&&sc.getAttribute("data-sec")){var k=sc.getAttribute("data-sec");OPEN[k]=!OPEN[k];renderDay();return}var id=e.target.getAttribute("data-id");if(!id)return;
   if(e.target.getAttribute("data-sure")===id){E=E.filter(function(x){return String(x.id)!==id});save();renderDay()}
   else{e.target.setAttribute("data-sure",id);e.target.textContent="مسح؟";e.target.style.color="#a3342b";e.target.style.fontSize="15px"}};
 $("days").onclick=function(e){var n=e.target;while(n&&n!==this&&!n.getAttribute("data-d"))n=n.parentNode;if(n&&n.getAttribute("data-d"))openDay(n.getAttribute("data-d"))};
