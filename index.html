@@ -856,9 +856,19 @@ function whatOf(x){return x.ln==="b"?"استلفت من "+(x.who||""):x.ln==="r"
 function doPrint(){if(window.AndroidApp&&AndroidApp.printPage)AndroidApp.printPage();else window.print()}
 function normAr(t){return String(t||"").replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).toLowerCase().trim()}
 function daysAgo(d){var q=d.split("-"),t=new Date(+q[0],+q[1]-1,+q[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/86400000)}
+function nzs(t){return normAr(t).replace(/ئ/g,"ي").replace(/ؤ/g,"و")}
+function edD(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function fzMax(l){return l<=3?0:l<=5?1:2}
+function sugg(q,voc){var r=[];if(!q)return r;voc.forEach(function(o){var k=nzs(o),best=99,toks=[k].concat(k.split(/\s+/).filter(function(t){return t.length>2&&t!==k}));toks.forEach(function(t){var dd=edD(q,t);if(q.length>=4&&t.length>q.length)dd=Math.min(dd,edD(q,t.slice(0,q.length))+1);if(dd<best)best=dd});if(best>0&&best<=fzMax(q.length))r.push({o:o,d:best})});r.sort(function(x,y){return x.d-y.d||x.o.length-y.o.length});return r.slice(0,3).map(function(x){return x.o})}
 function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
-  var nq=normAr(v),words=nq.split(/\s+/).filter(Boolean),res=[];
-  if(words.length)E.forEach(function(x){var hay=normAr((x.c||"")+" "+(x.n||"")+" "+(x.who||"")+(x.ln==="b"?" استلفت":x.ln==="r"?" سددت":""));if(words.every(function(w){return hay.indexOf(w)>=0}))res.push(x)});
+  var nq=nzs(v),words=nq.split(/\s+/).filter(Boolean),res=[];
+  if(words.length)E.forEach(function(x){var hay=nzs((x.c||"")+" "+nkSec(x.c)+" "+(x.n||"")+" "+(x.who||"")+(x.ln==="b"?" استلفت":x.ln==="r"?" سددت":""));if(words.every(function(w){return hay.indexOf(w)>=0}))res.push(x)});
+  var sg=[];
+  if(words.length&&!res.length){var voc=[],seen={};function addV(t){t=String(t||"").trim();var k=nzs(t);if(k&&k.length<=24&&!seen[k]){seen[k]=1;voc.push(t)}}
+    E.forEach(function(x){addV(x.c);addV(nkSec(x.c));addV(x.who);addV(x.n)});
+    var hs=E.map(function(x){return nzs((x.c||"")+" "+nkSec(x.c)+" "+(x.n||"")+" "+(x.who||""))});
+    if(words.length===1){sg=sugg(words[0],voc)}
+    else{var ch=false,nw=words.map(function(w){if(hs.some(function(t){return t.indexOf(w)>=0}))return w;var z=sugg(w,voc)[0];if(z){ch=true;return z}return w});if(ch)sg=[nw.join(" ")]}}
   res.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:y.id-x.id});
   var out=0,inc=0;res.forEach(function(x){if(x.t==="o")out+=x.a;else inc+=x.a});
   var last=res.length?res[0].d:null,ago=last?daysAgo(last):0;
@@ -866,7 +876,7 @@ function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
   return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 8px"}},"🔎 دوّر في المصاريف"),
     h("input",{id:"sq",placeholder:"اكتب كلمة للبحث",value:v,autoFocus:true,onChange:function(e){setV(e.target.value)}}),
     !words.length?h("p",{style:{color:"var(--muted)"}},"اكتب أي كلمة وهتشوف كل مرة اتسجلت وبكام وتاريخها."):
-    !res.length?h("p",{id:"sNone",style:{color:"var(--muted)"}},"مفيش حاجة اتسجلت بالاسم ده."):
+    !res.length?h("div",null,sg.length?h("div",{id:"sSug",style:{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",margin:"10px 0"}},h("span",{style:{color:"var(--muted)"}},"قصدك:"),sg.map(function(z,i){return h("button",{type:"button",className:"chip",key:i,id:"sSug"+i,onClick:function(){setV(z)}},z+" ؟")})):null,h("p",{id:"sNone",style:{color:"var(--muted)"}},"مفيش حاجة اتسجلت بالاسم ده.")):
     h("div",null,
       h("div",{id:"sRep"},h("h2",{style:{margin:"12px 0 4px"}},"تقرير: "+v.trim()),
       h("div",{className:"glass card",id:"sSum"},h("div",null,"عدد المرات: ",h("b",null,res.length)),out?h("div",null,"إجمالي اللي اتدفع: ",h("b",null,ar(out)+" جنيه")):null,inc?h("div",null,"إجمالي اللي اتقبض: ",h("b",null,ar(inc)+" جنيه")):null,h("div",null,"آخر مرة: ",h("b",null,dayName(last)),ago===0?" (النهارده)":ago===1?" (امبارح)":" (من "+ago+" يوم)")),
