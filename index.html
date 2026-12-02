@@ -87,7 +87,7 @@ textarea{height:100px;font-size:.75em}
 .rep-r.it1{padding-right:22px}.rep-r.it2{padding-right:40px}
 .rep-t{font-weight:700;margin-top:16px;font-size:1.05em}
 .bkhead{display:flex;justify-content:space-between;align-items:center;cursor:pointer;width:100%;border:0;background:none;font:inherit;padding:0;text-align:right;color:inherit}
-@media print{body *{visibility:hidden}#repCard,#repCard *{visibility:visible}#repCard{position:absolute;top:0;left:0;right:0;box-shadow:none;background:#fff}#repCard .noprint{display:none!important}}
+@media print{#sRep,#sRep *{color:#000!important;box-shadow:none!important}#sRep{position:absolute;top:0;left:0;right:0;background:#fff!important;padding:12px}#sRep .srow,#sRep .glass{background:#fff!important;border:1px solid #bbb}body.sprint #repCard{display:none}body *{visibility:hidden}#sRep,#sRep *{visibility:visible}#repCard,#repCard *{visibility:visible}#repCard{position:absolute;top:0;left:0;right:0;box-shadow:none;background:#fff}#repCard .noprint{display:none!important}}
 .greet{display:flex;align-items:center;gap:10px;font-size:1.45em;font-weight:700;color:#3b4fc4;margin:2px 0 10px}
 .greet .gi{font-size:1.6em;display:inline-block;animation:gfloat 4s ease-in-out infinite}
 @keyframes gfloat{50%{transform:translateY(-4px) rotate(8deg)}}
@@ -176,7 +176,7 @@ body{font-size:clamp(20px,5.2vw,23px)}
 .btn{min-height:64px}.chip{min-height:54px}
 .wel h2{color:#fff}.wel input{margin-top:6px}
 .undo{margin-right:14px;border:0;border-radius:12px;background:#ffd166;color:#1a1208;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer}.bal .tout{margin-top:6px;opacity:1;font-weight:700}
-.gear{border:0;background:#18224a;color:#cfd8ff;border-radius:999px;padding:12px 22px;font:inherit;font-size:1.3em;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid #27346b}.gear span{font-size:.65em}
+.srow{display:flex;width:100%;align-items:center;gap:8px;justify-content:space-between;text-align:right;background:#18224a;border:1px solid #27346b;color:inherit;font:inherit;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}.srow .sd{flex:0 0 auto;font-size:.8em;color:#aab6e6}.srow .sw{flex:1;font-weight:700}.sn{color:#ff9a9a}.sp{color:#7ee2a8}.gear{border:0;background:#18224a;color:#cfd8ff;border-radius:999px;padding:12px 22px;font:inherit;font-size:1.3em;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid #27346b}.gear span{font-size:.65em}
 .dot.dg{width:34px;height:44px;border-radius:10px;font-size:1.3em;line-height:38px;color:#fff;font-weight:700;direction:ltr}.dot.dg.on{background:rgba(255,255,255,.18);transform:none}
 .debt{border-bottom:1px solid #2a3668;padding-bottom:8px}.debt .btn{margin-top:8px}
 </style>
@@ -744,8 +744,29 @@ var DayList=React.memo(function(p){var E=p.E,a=useState(30),lim=a[0],setLim=a[1]
   var rows=React.useMemo(function(){var by={};E.forEach(function(x){var r=by[x.d]||(by[x.d]={i:0,o:0});if(x.t==="i")r.i+=x.a;else r.o+=x.a});var ks=Object.keys(by).sort(),run=0,out=[];ks.forEach(function(k){run+=by[k].i-by[k].o;out.push({k:k,i:by[k].i,o:by[k].o,left:run})});return out.reverse()},[E]);
   if(!rows.length)return h("div",{className:"glass card empty"},"لسه مفيش أيام.",h("br"),"سجّل المرتب وبعدين افتح صفحة يوم.");
   return h("div",null,rows.slice(0,lim).map(function(r){return h(DayCard,{key:r.k,k:r.k,i:r.i,o:r.o,left:r.left,openDay:p.openDay})}),rows.length>lim?h("button",{className:"btn l",id:"moreDays",type:"button",onClick:function(){setLim(lim+30)}},"⬇ عرض أيام أقدم ("+(rows.length-lim)+")"):null)});
+function whatOf(x){return x.ln==="b"?"استلفت من "+(x.who||""):x.ln==="r"?"سددت لـ "+(x.who||""):(x.t==="i"?"قبضت":(x.c||"مصروف"))}
+function doPrint(){if(window.AndroidApp&&AndroidApp.printPage)AndroidApp.printPage();else window.print()}
+function normAr(t){return String(t||"").replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).toLowerCase().trim()}
+function daysAgo(d){var q=d.split("-"),t=new Date(+q[0],+q[1]-1,+q[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/86400000)}
+function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
+  var nq=normAr(v),words=nq.split(/\s+/).filter(Boolean),res=[];
+  if(words.length)E.forEach(function(x){var hay=normAr((x.c||"")+" "+(x.n||"")+" "+(x.who||"")+(x.ln==="b"?" استلفت":x.ln==="r"?" سددت":""));if(words.every(function(w){return hay.indexOf(w)>=0}))res.push(x)});
+  res.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:y.id-x.id});
+  var out=0,inc=0;res.forEach(function(x){if(x.t==="o")out+=x.a;else inc+=x.a});
+  var last=res.length?res[0].d:null,ago=last?daysAgo(last):0;
+  var T="تقرير: "+v.trim()+"\nعدد المرات: "+res.length+(out?"\nإجمالي اللي اتدفع: "+ar(out)+" جنيه":"")+(inc?"\nإجمالي اللي اتقبض: "+ar(inc)+" جنيه":"")+"\n\n"+res.map(function(x){return dayName(x.d)+": "+(x.t==="i"?"+":"")+ar(x.a)+" جنيه - "+whatOf(x)+(x.n?" ("+x.n+")":"")}).join("\n");
+  return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 8px"}},"🔎 دوّر في المصاريف"),
+    h("input",{id:"sq",placeholder:"اكتب مثلاً: أنبوبة",value:v,autoFocus:true,onChange:function(e){setV(e.target.value)}}),
+    !words.length?h("p",{style:{color:"var(--muted)"}},"اكتب أي كلمة (أنبوبة، كهربا، دوا، أكل، مصاريف البيت...) وهتشوف كل مرة اتسجلت وبكام وتاريخها."):
+    !res.length?h("p",{id:"sNone",style:{color:"var(--muted)"}},"مفيش حاجة اتسجلت بالاسم ده."):
+    h("div",null,
+      h("div",{id:"sRep"},h("h2",{style:{margin:"12px 0 4px"}},"تقرير: "+v.trim()),
+      h("div",{className:"glass card",id:"sSum"},h("div",null,"عدد المرات: ",h("b",null,res.length)),out?h("div",null,"إجمالي اللي اتدفع: ",h("b",null,ar(out)+" جنيه")):null,inc?h("div",null,"إجمالي اللي اتقبض: ",h("b",null,ar(inc)+" جنيه")):null,h("div",null,"آخر مرة: ",h("b",null,dayName(last)),ago===0?" (النهارده)":ago===1?" (امبارح)":" (من "+ago+" يوم)")),
+      res.map(function(x){return h("button",{type:"button",className:"srow",key:x.id,onClick:function(){p.openDay(x.d)}},h("span",{className:"sd"},dayName(x.d)),h("span",{className:"sw"},whatOf(x)+(x.n?" ("+x.n+")":"")),h("b",{className:x.t==="i"?"sp":"sn"},(x.t==="i"?"+":"-")+ar(x.a)+" جنيه"))})),
+      h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"sCopy",type:"button",onClick:function(){var done=function(){p.toast("تم نسخ التقرير ✓ الصقه في الواتساب",3000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(done,function(){prompt("انسخ التقرير:",T)});else prompt("انسخ التقرير:",T)}},"انسخ للواتساب"),h("button",{className:"btn half n",id:"sShare",type:"button",onClick:function(){if(window.AndroidApp)AndroidApp.share(T);else if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("اتنسخ التقرير ✓",3000)}}},"ابعت")),
+      h("button",{className:"btn l",id:"sPrint",type:"button",onClick:doPrint},"🖨 طباعة / PDF")))}
 function Home(p){var a=useState(0);
-  return a[0]?h(SettingsPage,{p:p,bk:a[0]===2,back:function(){a[1](0);window.scrollTo(0,0)}}):h(HomeMain,Object.assign({},p,{openSet:function(b){a[1](b===true?2:1);window.scrollTo(0,0)}}))}
+  return a[0]===3?h(SearchPage,{p:p,back:function(){a[1](0);window.scrollTo(0,0)}}):a[0]?h(SettingsPage,{p:p,bk:a[0]===2,back:function(){a[1](0);window.scrollTo(0,0)}}):h(HomeMain,Object.assign({},p,{openSet:function(b){a[1](b===true?2:1);window.scrollTo(0,0)},openSearch:function(){a[1](3);window.scrollTo(0,0)}}))}
 function SettingsPage(q){var p=q.p;
   return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 0"}},"⚙️ الإعدادات"),
     h("div",{className:"glass card"},h("h2",null,"🔒 قفل التطبيق"),h("button",{className:"btn r",id:"lockNow2",type:"button",onClick:p.lockNow},"اقفل دلوقتي")),
@@ -761,6 +782,7 @@ function HomeMain(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=
   return h("div",null,
     needBk?h("div",{className:"remind",id:"remind"},h("div",null,"⏰ عدّى أسبوع من آخر نسخة احتياطية."),h("button",{className:"btn n",id:"remindGo",type:"button",onClick:function(){p.openSet(true)}},"💾 افتح النسخ الاحتياطي")):null,
     h("button",{className:"btn g big",id:"todayBtn",type:"button",onClick:function(){p.openDay(today())}},"☀️ النهارده، سجّل مصروف اليوم"),
+    h("button",{className:"btn l",id:"searchBtn",type:"button",style:{marginTop:12},onClick:p.openSearch},"🔎 دوّر في المصاريف"),
     h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"showInc",type:"button",onClick:function(){setShowInc(!showInc);setShowClr(false);setShowLoan(false);setShowRep(false)}},"➕ قبضت"),isLow(E)?h("button",{className:"btn half a",id:"showLoan",type:"button",onClick:function(){setShowLoan(!showLoan);setShowInc(false);setShowClr(false);setShowRep(false)}},"🤝 استلفت"):null),
     h("button",{className:"btn r",id:"showClr",type:"button",onClick:function(){setShowClr(!showClr);setShowInc(false);setShowLoan(false);setShowRep(false)}},"🗑 مسح السجل"),
     showLoan&&isLow(E)?h(LoanForm,{E:E,save:p.save,toast:p.toast,date:today(),onDone:function(){setShowLoan(false)}}):null,
@@ -805,4 +827,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
-  </html>
+             </html>
