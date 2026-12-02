@@ -259,18 +259,10 @@ window.setTheme(t);
 </script>
 </head>
 <body>
+<script src="extra.js"></script>
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div id="root"><div class="boot">جاري التحميل...</div></div>
-<script>/**
- * @license React
- * react.production.min.js
- *
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-(function(){'use strict';(function(c,x){"object"===typeof exports&&"undefined"!==typeof module?x(exports):"function"===typeof define&&define.amd?define(["exports"],x):(c=c||self,x(c.React={}))})(this,function(c){function x(a){if(null===a||"object"!==typeof a)return null;a=V&&a[V]||a["@@iterator"];return"function"===typeof a?a:null}function w(a,b,e){this.props=a;this.context=b;this.refs=W;this.updater=e||X}function Y(){}function K(a,b,e){this.props=a;this.context=b;this.refs=W;this.updater=e||X}function Z(a,b,
+<script>(function(){'use strict';(function(c,x){"object"===typeof exports&&"undefined"!==typeof module?x(exports):"function"===typeof define&&define.amd?define(["exports"],x):(c=c||self,x(c.React={}))})(this,function(c){function x(a){if(null===a||"object"!==typeof a)return null;a=V&&a[V]||a["@@iterator"];return"function"===typeof a?a:null}function w(a,b,e){this.props=a;this.context=b;this.refs=W;this.updater=e||X}function Y(){}function K(a,b,e){this.props=a;this.context=b;this.refs=W;this.updater=e||X}function Z(a,b,
 e){var m,d={},c=null,h=null;if(null!=b)for(m in void 0!==b.ref&&(h=b.ref),void 0!==b.key&&(c=""+b.key),b)aa.call(b,m)&&!ba.hasOwnProperty(m)&&(d[m]=b[m]);var l=arguments.length-2;if(1===l)d.children=e;else if(1<l){for(var f=Array(l),k=0;k<l;k++)f[k]=arguments[k+2];d.children=f}if(a&&a.defaultProps)for(m in l=a.defaultProps,l)void 0===d[m]&&(d[m]=l[m]);return{$$typeof:y,type:a,key:c,ref:h,props:d,_owner:L.current}}function oa(a,b){return{$$typeof:y,type:a.type,key:b,ref:a.ref,props:a.props,_owner:a._owner}}
 function M(a){return"object"===typeof a&&null!==a&&a.$$typeof===y}function pa(a){var b={"=":"=0",":":"=2"};return"$"+a.replace(/[=:]/g,function(a){return b[a]})}function N(a,b){return"object"===typeof a&&null!==a&&null!=a.key?pa(""+a.key):b.toString(36)}function B(a,b,e,m,d){var c=typeof a;if("undefined"===c||"boolean"===c)a=null;var h=!1;if(null===a)h=!0;else switch(c){case "string":case "number":h=!0;break;case "object":switch(a.$$typeof){case y:case qa:h=!0}}if(h)return h=a,d=d(h),a=""===m?"."+
 N(h,0):m,ca(d)?(e="",null!=a&&(e=a.replace(da,"$&/")+"/"),B(d,b,e,"",function(a){return a})):null!=d&&(M(d)&&(d=oa(d,e+(!d.key||h&&h.key===d.key?"":(""+d.key).replace(da,"$&/")+"/")+a)),b.push(d)),1;h=0;m=""===m?".":m+":";if(ca(a))for(var l=0;l<a.length;l++){c=a[l];var f=m+N(c,l);h+=B(c,b,e,f,d)}else if(f=x(a),"function"===typeof f)for(a=f.call(a),l=0;!(c=a.next()).done;)c=c.value,f=m+N(c,l++),h+=B(c,b,e,f,d);else if("object"===c)throw b=String(a),Error("Objects are not valid as a React child (found: "+
@@ -293,16 +285,7 @@ c.useEffect=function(a,b){return g.current.useEffect(a,b)};c.useId=function(){re
 c.useState=function(a){return g.current.useState(a)};c.useSyncExternalStore=function(a,b,c){return g.current.useSyncExternalStore(a,b,c)};c.useTransition=function(){return g.current.useTransition()};c.version="18.3.1"});
 })();
 </script>
-<script>/**
- * @license React
- * react-dom.production.min.js
- *
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-(function(){/*
+<script>(function(){/*
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
 'use strict';(function(Q,zb){"object"===typeof exports&&"undefined"!==typeof module?zb(exports,require("react")):"function"===typeof define&&define.amd?define(["exports","react"],zb):(Q=Q||self,zb(Q.ReactDOM={},Q.React))})(this,function(Q,zb){function m(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}
@@ -567,6 +550,12 @@ if(!window.React||!window.ReactDOM){document.getElementById("root").innerHTML='<
 var useState=React.useState,useEffect=React.useEffect,useRef=React.useRef,h=React.createElement;
 var NQ={"أكل":"أكلت إيه؟","مشاريب":"شربت إيه؟","مواصلات":"مواصلات إيه؟"};
 var NOTEC=["مواصلات","أكل","مشاريب","مصاريف البيت"];function noteOk(c){return NOTEC.indexOf(c)>-1}
+var NK_BILL=["انبوب","كهرب","ميا","انترنت","غاز","فاتور","ايجار","تليفون","موبايل","نت"],NK_FOOD=["اكل","غدا","فطار","عشا","طعام","مطعم","بقال","خضار","فاكه","لحم","فراخ","سمك"],NK_DRK=["مشارب","شاي","قهو","عصير","مشروب","مياه"];
+function nkHit(t,L){var w=normAr(t).split(/\s+/);return w.some(function(x){return L.some(function(k){return k==="نت"?x===k:x.indexOf(k)===0})})}
+function nkSec(c){for(var i=0;i<SECS.length;i++)if(SECS[i].c.indexOf(c)>-1)return SECS[i].n;return ""}
+function noteShow(c){if(!noteOk(c))return false;return !(nkHit(c,NK_BILL.filter(function(k){return k!=="ميا"}))||nkHit(nkSec(c),["فاتور"]))}
+function noteLbl(c){if(NQ[c])return NQ[c]+" (اختياري)";if(nkHit(c,NK_DRK.filter(function(k){return k!=="مياه"})))return "شربت إيه؟ (اختياري)";if(nkHit(c,NK_FOOD))return "أكلت إيه؟ (اختياري)";if(c==="مصاريف البيت")return "جبت إيه؟ (اختياري)";return "ملاحظة (اختياري)"}
+
 var SECS=[{n:"مصاريف الشغل",k:"#4c6ef5",c:["مواصلات","أكل","مشاريب"]},{n:"مصاريف منزلية",k:"#e8890c",c:["مصاريف البيت","المصنع - حسن","المصنع - عمر","المصنع - أم حسن"]},{n:"مصاريف مدرسية",k:"#9c36b5",c:["مصاريف مدرسية"]},{n:"مصاريف طوارئ",k:"#e03131",c:["مصاريف طوارئ"]},{n:"فواتير",k:"#0ca678",c:["انبوبة","مياه","كهرباء","إنترنت"]}];
 var CATS=[];SECS.forEach(function(s){s.c.forEach(function(c){CATS.push(c)})});
 var CLK="masrofy2.closed",REOPEN={};
@@ -584,7 +573,7 @@ function applyCfg(c){SUBS={};if(c.sub)Object.keys(c.sub).forEach(function(k){SUB
 function saveCfg(c){applyCfg(c);try{localStorage.setItem(CFGK,JSON.stringify(c))}catch(e){}}
 function resetCfg(){applyCfg(DEF_CFG);try{localStorage.removeItem(CFGK)}catch(e){}}
 (function(){try{var c=JSON.parse(localStorage.getItem(CFGK));if(cfgOk(c))applyCfg(c)}catch(e){}})();
-var SETK="masrofy2.setup15",WIZK="masrofy2.wiz15",FRESHK="masrofy2.fresh15",EMPTY_CFG={s:[{n:"خاناتي",k:"#4c6ef5",c:[]}],nt:[]};
+var SETK="masrofy2.setup15",WIZK="masrofy2.wiz15",FRESHK="masrofy2.fresh15",EMPTY_CFG={s:[{n:"أقسامي",k:"#4c6ef5",c:[]}],nt:[]};
 (function(){try{if(localStorage.getItem(SETK)||localStorage.getItem(FRESHK))return;var ex=["masrofy2.data","masrofy2.pin","masrofy.pin","masrofy.v1",CFGK,"masrofy2.name","masrofy2.welcome"].some(function(k){return localStorage.getItem(k)!==null});
 if(ex)localStorage.setItem(SETK,"done");else{localStorage.setItem(FRESHK,"1");localStorage.setItem(WIZK,"1");applyCfg(EMPTY_CFG);localStorage.setItem(CFGK,JSON.stringify(EMPTY_CFG))}}catch(e){}})();
 var FAC=["المصنع - حسن","المصنع - عمر","المصنع - أم حسن"];
@@ -665,12 +654,12 @@ function Lock(p){ // p.mode: setup | enter | change | confirm
   if(forgot&&sq&&!sure)return h("div",{className:"lock",id:"lock"},h("div",{className:"lbox"},h("div",{className:"lt"},"نسيت الرقم؟"),h("div",{className:"lpanel",id:"sqPanel",style:{marginTop:16}},h("div",null,"جاوب على سؤال الأمان وهتعمل رقم جديد من غير ما يتمسح أي حساب."),h("div",{style:{margin:"10px 0",fontWeight:"bold"},id:"sqQ"},sq.q),h("input",{id:"sqA",placeholder:"اكتب الإجابة",value:sqa,onChange:function(e){setSqa(e.target.value)},style:{width:"100%",boxSizing:"border-box",padding:12,fontSize:"1.1em",borderRadius:12,border:0,textAlign:"right"}}),h("div",{className:"lerr",id:"sqErr"},err)),h("button",{className:"btn g",id:"sqGo",type:"button",onClick:function(){if(Date.now()<until.current){setErr("استنى شوية وجرّب تاني");return}checkSQ(sq,sqa).then(function(ok){if(ok){fails.current=0;p.onReset()}else{fails.current++;if(fails.current>=5){until.current=Date.now()+30000;fails.current=0;setErr("غلط كتير، استنى 30 ثانية")}else setErr("الإجابة مش قريبة كفاية، جرّب تاني")}})}},"تأكيد وعمل رقم جديد"),h("button",{className:"lbtn",id:"sqWipeLink",type:"button",onClick:function(){setSure(true)}},"مش فاكر الإجابة؟ امسح كل البيانات"),h("button",{className:"lbtn",type:"button",onClick:function(){setForgot(false);setSqa("");setErr("")}},"رجوع")));
   if(forgot)return h("div",{className:"lock",id:"lock"},h("div",{className:"lbox"},h("div",{className:"lt"},"نسيت الرقم؟"),h("div",{className:"lpanel",style:{marginTop:16}},"لو نسيت الرقم السري مفيش طريقة تفتح بيها من غير الرقم. الحل إنك تمسح كل البيانات وتبدأ من جديد. ",h("b",null,"لو كنت واخد نسخة احتياطية")," تقدر ترجعها بعد ما تعمل رقم جديد."),h("button",{className:"btn r",id:"lwipe",type:"button",onClick:function(){if(!sure){setSure(true);return}p.onWipe()}},sure?"متأكد؟ كل الحسابات هتتمسح":"امسح كل البيانات وابدأ من جديد"),h("button",{className:"lbtn",type:"button",onClick:function(){setForgot(false);setSure(false)}},"رجوع")));
   return h("div",{className:"lock",id:"lock"},h("div",{className:"lbox"},
-    h("div",{className:"lt",id:"lt"},TT[step][0]),h("div",{className:"ls"},TT[step][1]),
-    h("div",{className:"dots"+(shake?" shake":""),id:"dots"},Array.apply(null,Array(PLEN)).map(function(_,i){return h("span",{key:i,className:"dot"+(vis?" dg":"")+(i<buf.length?" on":"")},vis&&i<buf.length?buf.charAt(i):"")})),
-    h("button",{className:"lbtn",id:"eyeBtn",type:"button",onClick:function(){setVis(!vis)}},vis?"🙈 اخفي الرقم":"👁 اظهر الرقم"),
+    window.MF_ART?h("img",{className:"lart",alt:"",src:window.MF_ART}):null,h("div",{className:"lt",id:"lt"},TT[step][0]),h("div",{className:"ls"},TT[step][1]),
+    h("div",{className:"drow"},h("div",{className:"dots"+(shake?" shake":""),id:"dots"},Array.apply(null,Array(PLEN)).map(function(_,i){return h("span",{key:i,className:"dot"+(vis?" dg":"")+(i<buf.length?" on":"")},vis&&i<buf.length?buf.charAt(i):"")})),h("button",{className:"eyeb",id:"eyeBtn",type:"button","aria-label":"إظهار الرقم",onClick:function(){setVis(!vis)},dangerouslySetInnerHTML:{__html:vis?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.3 6.3C3.6 8.1 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}})),
+    
     h("div",{className:"pad",id:"pad"},keys.map(function(k,i){return k===""?h("span",{key:i}):h("button",{key:i,type:"button","data-k":k,onClick:function(){key(String(k))}},k==="b"?"⌫":k)})),
     h("div",{className:"lerr",id:"lerr"},err),
-    p.mode==="enter"?h("button",{className:"lbtn",id:"lforgot",type:"button",onClick:function(){setForgot(true)}},"نسيت الرقم السري؟"):null,
+    p.mode==="enter"?h("button",{className:"lbtn",id:"lforgot",type:"button",onClick:function(){setForgot(true)}},"نسيت كلمة السر؟"):null,
     (p.mode==="change"||p.mode==="confirm")?h("button",{className:"lbtn",id:"lcancel",type:"button",onClick:p.onCancel},"إلغاء"):null))}
 
 function debtList(E){var m={},o=[];E.forEach(function(x){if(x.ln&&x.who){var w=String(x.who).trim();m[w]=(m[w]||0)+(x.ln==="b"?x.a:-x.a)}});Object.keys(m).forEach(function(w){if(m[w]>0.001)o.push({w:w,a:m[w]})});return o}
@@ -692,9 +681,9 @@ function DebtsCard(p){var E=p.E,ds=debtList(E),a=useState(null),who=a[0],setWho=
 /* ---------- small pieces ---------- */
 function Collapse(p){var a=useState(!!p.open),mt=a[0],setMt=a[1];useEffect(function(){if(p.open){setMt(true);return}var t=setTimeout(function(){setMt(false)},350);return function(){clearTimeout(t)}},[p.open]);
   return h("div",{className:"collapse"+(p.open?" open":"")},h("div",{className:"collapse-in"},(p.open||mt)?p.children:null))}
-var LOWK="masrofy2.low";
+var LOWK="masrofy2.low",LOWP="masrofy2.lowpct";
 function loanOk(E){return isLow(E)}
-function isLow(E){var t=sums(E),thr=+lsGet(LOWK)||0;return t.i>0&&(t.b<=0||(thr>0?t.b<=thr:t.b<=t.i*0.2))}
+function isLow(E){var t=sums(E),thr=+lsGet(LOWK)||0;return t.i>0&&(t.b<=0||(thr>0?t.b<=thr:t.b<=t.i*((+lsGet(LOWP)||20)/100)))}
 function Balance(p){var t=sums(p.E),thr=+lsGet(LOWK)||0,low=isLow(p.E),td=today(),to=0;p.E.forEach(function(x){if(x.t==="o"&&x.d===td)to+=x.a});
   return h("div",null,
     h("div",{className:"balwrap"},h("div",{className:"bal"+(low?" low":"")+(p.pop?" pop":""),id:"bal"},h("small",null,"المتبقي معاك"),h(Num,{value:t.b,id:"balv"}),h("small",null,"جنيه"),to>0?h("small",{id:"todayOut",className:"tout"},"صرفت النهارده "+ar(to)+" جنيه"):null,low?h("div",{className:"warn"},"⚠ الرصيد قرب يخلص"):null)),
@@ -716,7 +705,7 @@ function repRows(E,k){var M=E.filter(function(x){return x.d.slice(0,7)===k}),inc
       if(ft){R.push({t:"it",l:"مصاريف المصنع",v:ft,lv:1});fac.forEach(function(f){if(by[f])R.push({t:"it",l:f.replace("المصنع - ",""),v:by[f],lv:2})})}
       SECS.forEach(function(S2){if(S2.n===sn)S2.c.forEach(function(c){if(c!=="مصاريف البيت"&&fac.indexOf(c)<0&&by[c])R.push({t:"it",l:c,v:by[c],lv:1})})})}
     else Object.keys(by).forEach(function(c){if(secOf(c)===sn)R.push({t:"it",l:c,v:by[c],lv:1})})});
-  (function(){var cs=Object.keys(by).filter(function(c){return by[c]>0}).sort(function(a,b){return by[b]-by[a]}),tt=0;cs.forEach(function(c){tt+=by[c]});if(cs.length>1){R.push({t:"h",l:"الفلوس راحت فين (حسب الخانة)"});cs.forEach(function(c){R.push({t:"bar",l:c,v:by[c],pct:Math.round(by[c]/tt*100)})})}})();
+  (function(){var cs=Object.keys(by).filter(function(c){return by[c]>0}).sort(function(a,b){return by[b]-by[a]}),tt=0;cs.forEach(function(c){tt+=by[c]});if(cs.length>1){R.push({t:"h",l:"الفلوس راحت فين (حسب القسم الفرعي)"});cs.forEach(function(c){R.push({t:"bar",l:c,v:by[c],pct:Math.round(by[c]/tt*100)})})}})();
   R.push({t:"h",l:"الإجمالي"},{t:"kv",l:"رصيد أول الشهر",v:before},{t:"kv",l:"قبضت",v:inc},{t:"kv",l:"صرفت",v:out},{t:"kv",l:"المتبقي آخر الشهر",v:before+inc-out,bold:1});
   var cl=closedList().filter(function(x){return x.m===k})[0];if(cl){var d0=new Date(cl.at);R.push({t:"h",l:"قفل الشهر"},{t:"ln",l:"🔒 الشهر اتقفل يوم "+d0.getDate()+"/"+(d0.getMonth()+1)+"/"+d0.getFullYear()+". المتبقي "+ar(before+inc-out)+" جنيه اتنقل لأول الشهر الجديد ("+mlabel(nextM(k))+")."})}
   return R}
@@ -751,7 +740,7 @@ function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,
   function share(){if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("المشاركة مش مدعومة هنا، اتنسخ التقرير بدلها ✓",3500)}}
   function image(){var u=repImage(R);setImg(u);try{var a=document.createElement("a");a.href=u;a.download="تقرير-"+kk+".png";document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){}}
   return h("div",{className:"glass card",id:"repCard"},
-    h("div",{className:"noprint"},h("h2",null,"تقرير الشهر"),h("div",{style:{color:"var(--muted)"}},"اختار الشهر:"),
+    h("div",{className:"noprint"},h("div",{className:"cico",dangerouslySetInnerHTML:{__html:window.MF_ICO.chart}}),h("h2",{className:"cttl"},"تقرير الشهر"),h("div",{style:{color:"var(--muted)"}},"اختار الشهر:"),
       h("div",{className:"chips",style:{margin:"8px 0"}},keys.map(function(m){var on=m===kk;return h("button",{key:m,type:"button",className:"chip","data-rm":m,onClick:function(){setK(m);setImg(null)},style:on?{background:"#4c6ef5",color:"#fff",borderColor:"#4c6ef5"}:{borderColor:"#c7cdea"}},mlabel(m))}))),
     h("div",{id:"repBody"},repNodes(R)),
     h("div",{className:"noprint"},h("div",{className:"btns"},h("button",{className:"btn half g",id:"repCopy",type:"button",onClick:copy},"انسخ للواتساب"),h("button",{className:"btn half n",id:"repShare",type:"button",onClick:share},"مشاركة")),
@@ -762,19 +751,19 @@ function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,
       img?h("div",null,h("div",{style:{marginTop:12}},"الصورة جاهزة. اضغط عليها مطولاً واحفظها أو ابعتها."),h("img",{id:"repImgEl",alt:"تقرير",src:img,style:{width:"100%",border:"2px solid #c7cdea",borderRadius:12,marginTop:8}})):null,
       h("button",{className:"btn l",id:"repClose",type:"button",onClick:p.close},"إغلاق")))}
 /* ---------- backup ---------- */
-function backupText(E){var o={app:"masrofy",v:1,data:E};try{if(localStorage.getItem(CFGK))o.cats=cfgNow()}catch(e){}return JSON.stringify(o)}
-function Backup(p){var oo=useState(!!p.initOpen),openB=oo[0],setOpenB=oo[1],a=useState(""),txt=a[0],setTxt=a[1],b=useState(false),sure=b[0],setSure=b[1];
-  function copy(){var t=backupText(p.E);setTxt(t);markBackup();var done=function(){p.toast("تم نسخ البيانات ✓ ابعتها لنفسك واحتفظ بيها")};
+function backupText(E){var o={app:"masrofy",v:1,t:Date.now(),data:E};try{if(localStorage.getItem(CFGK))o.cats=cfgNow()}catch(e){}return JSON.stringify(o)}
+function Backup(p){var oo=useState(!!p.initOpen),openB=oo[0],setOpenB=oo[1],a=useState(""),txt=a[0],setTxt=a[1],b=useState(false),sure=b[0],setSure=b[1],dn=useState(null),done=dn[0],setDone=dn[1];
+  function copy(){var t=backupText(p.E);setTxt(t);markBackup();var done=function(){setDone({k:"bk",t:Date.now(),c:1})};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done()}
-  function file(){markBackup();try{var bl=new Blob([backupText(p.E)],{type:"application/json"});var x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="masrouf-backup-"+today()+".json";document.body.appendChild(x);x.click();document.body.removeChild(x);p.toast("تم تحميل الملف ✓")}catch(e){p.toast("التحميل مش شغال هنا، استخدم النسخ")}}
+  function file(){markBackup();try{var bl=new Blob([backupText(p.E)],{type:"application/json"});var x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="masrouf-backup-"+today()+".json";document.body.appendChild(x);x.click();document.body.removeChild(x);setDone({k:"bk",t:Date.now()})}catch(e){p.toast("التحميل مش شغال هنا، استخدم النسخ")}}
   function pick(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){setTxt(r.result);p.toast("الملف اتقرا، دوس استرجع")};r.readAsText(f)}
   function parse(){try{var o=JSON.parse(txt);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr)||arr.some(function(x){return !(x&&typeof x.a==="number"&&x.d&&(x.t==="i"||x.t==="o"))}))throw 0;if(!okList(arr))throw 1;return arr}catch(e){p.toast(e===1?"النسخة دي رصيدها بالسالب، مش هينفع":"النص مش نسخة صحيحة",3500);return null}}
-  function restore(){if(!sure){if(parse()){setSure(true);setTimeout(function(){setSure(false)},5000)}return}var arr=parse();setSure(false);if(arr){try{var o2=JSON.parse(txt);if(o2&&o2.cats&&cfgOk(o2.cats))saveCfg(o2.cats);}catch(e){}p.save(arr);p.toast("تم الاسترجاع ✓")}}
-  return h("div",{className:"glass card"},h("button",{className:"bkhead",id:"bkToggle",type:"button",onClick:function(){setOpenB(!openB)}},h("h2",{style:{margin:0}},"💾 نسخة احتياطية"),h("span",null,openB?"▾":"‹")),openB?h("div",{id:"bkBody"},h("div",{style:{fontSize:".85em",color:"var(--muted)"}},"احفظ نسخة من حساباتك عشان لو الموبايل اتغير أو المتصفح اتمسح."),
+  function restore(){if(!sure){if(parse()){setSure(true);setTimeout(function(){setSure(false)},5000)}return}var arr=parse();setSure(false);var bt=0;if(arr){try{var o2=JSON.parse(txt);bt=+(o2&&o2.t)||0;if(o2&&o2.cats&&cfgOk(o2.cats))saveCfg(o2.cats);}catch(e){}p.save(arr);setDone({t:bt,n:arr.length})}}
+  return h("div",{className:"glass card"},h("button",{className:"bkhead",id:"bkToggle",type:"button",onClick:function(){setOpenB(!openB)}},h("h2",{style:{margin:0}},"💾 نسخة احتياطية"),h("span",null,openB?"▾":"‹")),openB?h("div",{id:"bkBody"},h("div",{className:"cico",dangerouslySetInnerHTML:{__html:window.MF_ICO.cloud}}),h("h3",{className:"cttl"},"احفظ بياناتك بأمان"),h("div",{style:{fontSize:".85em",color:"var(--muted)"}},"احفظ نسخة من حساباتك عشان لو الموبايل اتغير أو المتصفح اتمسح."),
     h("div",{className:"btns"},h("button",{className:"btn half g",id:"bkCopy",type:"button",onClick:copy},"انسخ البيانات"),h("button",{className:"btn half n",id:"bkFile",type:"button",onClick:file},"حمّل ملف")),
     h("label",null,"للاسترجاع: ألصق النص هنا أو اختار ملف"),h("textarea",{id:"bkText",value:txt,onChange:function(e){setTxt(e.target.value)},placeholder:"النص المنسوخ بيظهر هنا"}),
     h("input",{type:"file",accept:".json,.txt,application/json,text/plain",onChange:pick,style:{marginTop:8}}),
-    h("button",{className:"btn "+(sure?"r":"l"),id:"bkRestore",type:"button",onClick:restore},sure?"متأكد؟ ده هيبدّل كل البيانات الحالية":"استرجع من النص")):null)}
+    h("button",{className:"btn "+(sure?"r":"l"),id:"bkRestore",type:"button",onClick:restore},sure?"متأكد؟ ده هيبدّل كل البيانات الحالية":"استرجع من النص")):null,done?h(window.MFDone,{h:h,portal:ReactDOM.createPortal,d:done,onClose:function(){setDone(null)}}):null)}
 
 /* ---------- clear history ---------- */
 function ClearPanel(p){var E=p.E,a=useState(null),scope=a[0],setScope=a[1],b=useState(false),pinOk=b[0],setPinOk=b[1],c=useState(false),sure=c[0],setSure=c[1];
@@ -842,12 +831,12 @@ function DayPage(p){var E=p.E,k=p.day,cvs=useState(0),cv=cvs[0],setCv=cvs[1],cls
       clsd?h("div",{className:"glass card",id:"closedBanner"},h("div",null,"🔒 الشهر ده مقفول. مينفعش تضيف عليه غير بعد ما تفتحه بالرقم السري."),h("button",{className:"btn l",id:"openClosed",type:"button",onClick:function(){p.askPin(function(){reopenMonth(k.slice(0,7));setCv(cv+1);p.toast("اتفتح الشهر لحد ما تقفل التطبيق ✓",3500)})}},"فتح الشهر")):null,
       (function(){var la=null;for(var q=E.length-1;q>=0;q--){if(E[q].t==="o"&&CATS.indexOf(E[q].c)>-1){la=E[q];break}}
         return false&&!ed&&la&&!cat&&!clsd?h("button",{type:"button",id:"repeatBtn",className:"btn l",onClick:function(){setCat(la.c);setAmt(String(la.a));setNote(noteOk(la.c)?(la.n||""):"")}},"🔁 كرر آخر مصروف: "+la.c+" "+ar(la.a)):null})(),
-      (!clsd&&!CATS.length)?h("div",{className:"empty",id:"noCats"},"مفيش خانات لسه. ضيف خاناتك من الإعدادات الأول."):null,
+      (!clsd&&!CATS.length)?h("div",{className:"empty",id:"noCats"},"مفيش أقسام لسه. ضيف أقسامك من الإعدادات الأول."):null,
       chipSecs.map(function(s){return h("div",{key:s.n},h("div",{className:"secl",style:{color:s.k}},s.n),h("div",{className:"chips"},s.c.map(function(c){var on=c===cat;return h("button",{key:c,type:"button",className:"chip","data-c":c,style:{borderColor:s.k,background:on?s.k:"transparent",color:on?"#fff":undefined,fontWeight:on?700:400,boxShadow:on?"0 6px 16px "+s.k+"66":"none",transform:on?"scale(1.04)":undefined},onClick:function(){pick(c)}},c)})),
         cat&&s.c.indexOf(cat)>-1?h("div",{className:"inl",id:"inl",style:{borderColor:s.k,background:s.k+"18",boxShadow:"0 6px 22px "+s.k+"30"}},
           (SUBS[cat]&&SUBS[cat].length)?h("div",{id:"scBox"},h("label",null,"النوع (اختياري)"),h("div",{className:"chips"},SUBS[cat].map(function(z){return h("button",{key:z,type:"button",className:"chip","data-sc":z,style:{borderColor:s.k,background:sc===z?s.k:undefined,color:sc===z?"#fff":undefined},onClick:function(){setSc(sc===z?"":z)}},z)}))):null,
           h("label",null,"دفعت كام؟ (جنيه)"),h("input",{id:"ea",inputMode:"decimal",placeholder:"مثلاً 50",value:amt,onChange:function(e){setAmt(e.target.value)}}),
-          noteOk(cat)?h("label",null,(NQ[cat]||"جبت إيه؟")+" (اختياري)"):null,noteOk(cat)?h("input",{id:"en",placeholder:cat==="مصاريف البيت"?"مثلًا: جبت عدس":"اكتب هنا",value:note,maxLength:80,onChange:function(e){setNote(e.target.value)}}):null,
+          noteShow(cat)?h("label",null,noteLbl(cat)):null,noteShow(cat)?h("input",{id:"en",placeholder:"اكتب هنا",value:note,maxLength:80,onChange:function(e){setNote(e.target.value)}}):null,
           ferr?h("div",{className:"err",id:"ferr"},ferr):null,
           loanNeed&&!edit?h(LoanForm,{key:"ln"+loanNeed,E:E,save:p.save,toast:p.toast,date:k,def:loanNeed,ask:1,onDone:function(){setLoanNeed(0);setFerr("")},onCancel:function(){setLoanNeed(0)}}):null,
           h("button",{className:"btn r",id:"addE",type:"button",onClick:submit},ed?"احفظ التعديل":"سجّل المصروف"),
@@ -875,8 +864,8 @@ function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
   var last=res.length?res[0].d:null,ago=last?daysAgo(last):0;
   var T="تقرير: "+v.trim()+"\nعدد المرات: "+res.length+(out?"\nإجمالي اللي اتدفع: "+ar(out)+" جنيه":"")+(inc?"\nإجمالي اللي اتقبض: "+ar(inc)+" جنيه":"")+"\n\n"+res.map(function(x){return dayName(x.d)+": "+(x.t==="i"?"+":"")+ar(x.a)+" جنيه - "+whatOf(x)+(x.n?" ("+x.n+")":"")}).join("\n");
   return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 8px"}},"🔎 دوّر في المصاريف"),
-    h("input",{id:"sq",placeholder:"اكتب مثلاً: أنبوبة",value:v,autoFocus:true,onChange:function(e){setV(e.target.value)}}),
-    !words.length?h("p",{style:{color:"var(--muted)"}},"اكتب أي كلمة (أنبوبة، كهربا، دوا، أكل، مصاريف البيت...) وهتشوف كل مرة اتسجلت وبكام وتاريخها."):
+    h("input",{id:"sq",placeholder:"اكتب كلمة للبحث",value:v,autoFocus:true,onChange:function(e){setV(e.target.value)}}),
+    !words.length?h("p",{style:{color:"var(--muted)"}},"اكتب أي كلمة وهتشوف كل مرة اتسجلت وبكام وتاريخها."):
     !res.length?h("p",{id:"sNone",style:{color:"var(--muted)"}},"مفيش حاجة اتسجلت بالاسم ده."):
     h("div",null,
       h("div",{id:"sRep"},h("h2",{style:{margin:"12px 0 4px"}},"تقرير: "+v.trim()),
@@ -884,13 +873,16 @@ function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
       res.map(function(x){return h("button",{type:"button",className:"srow",key:x.id,onClick:function(){p.openDay(x.d)}},h("span",{className:"sd"},dayName(x.d)),h("span",{className:"sw"},whatOf(x)+(x.n?" ("+x.n+")":"")),h("b",{className:x.t==="i"?"sp":"sn"},(x.t==="i"?"+":"-")+ar(x.a)+" جنيه"))})),
       h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"sCopy",type:"button",onClick:function(){var done=function(){p.toast("تم نسخ التقرير ✓ الصقه في الواتساب",3000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(done,function(){prompt("انسخ التقرير:",T)});else prompt("انسخ التقرير:",T)}},"انسخ للواتساب"),h("button",{className:"btn half n",id:"sShare",type:"button",onClick:function(){if(window.AndroidApp)AndroidApp.share(T);else if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("اتنسخ التقرير ✓",3000)}}},"ابعت")),
       h("button",{className:"btn l",id:"sPrint",type:"button",onClick:doPrint},"🖨 طباعة / PDF")))}
+function RepTab(q){var p=q.p,m=useState(0),mode=m[0],setMode=m[1];
+  var tabs=h("div",{className:"rtabs"},h("button",{type:"button",id:"rtMonth",className:mode===0?"on":"",onClick:function(){setMode(0)}},"📊 تقرير الشهر"),h("button",{type:"button",id:"rtWord",className:mode===1?"on":"",onClick:function(){setMode(1)}},"🔎 تقرير بالكلمة"));
+  return h("div",null,tabs,mode===1?h(SearchPage,{p:p,back:q.back}):h("div",null,h("button",{className:"back",id:"repBack",type:"button",onClick:q.back},"› رجوع"),h(ReportPanel,{E:p.E,toast:p.toast,askPin:p.askPin,close:q.back})))}
 function Home(p){var a=useState(function(){return p.nav&&p.nav.fresh?p.nav.t:0}),seen=useRef(p.nav?p.nav.n:0);useEffect(function(){if(p.nav&&p.nav.fresh&&p.consume)p.consume()},[]);useEffect(function(){if(p.nav&&p.nav.n!==seen.current){seen.current=p.nav.n;a[1](p.nav.t)}},[p.nav&&p.nav.n]);useEffect(function(){if(p.onTab)p.onTab(a[0])},[a[0]]);
-  return a[0]===3?h(SearchPage,{p:p,back:function(){a[1](0);window.scrollTo(0,0)}}):a[0]?h(SettingsPage,{p:p,bk:a[0]===2,back:function(){a[1](0);window.scrollTo(0,0)}}):h(HomeMain,Object.assign({},p,{openSet:function(b){a[1](b===true?2:1);window.scrollTo(0,0)},openSearch:function(){a[1](3);window.scrollTo(0,0)}}))}
+  return a[0]===4?h(RepTab,{p:p,back:function(){a[1](0);window.scrollTo(0,0)}}):a[0]===3?h(SearchPage,{p:p,back:function(){a[1](0);window.scrollTo(0,0)}}):a[0]?h(SettingsPage,{p:p,bk:a[0]===2,back:function(){a[1](0);window.scrollTo(0,0)}}):h(HomeMain,Object.assign({},p,{openSet:function(b){a[1](b===true?2:1);window.scrollTo(0,0)},openSearch:function(){a[1](3);window.scrollTo(0,0)}}))}
 function CatsCard(p){var E=p.E,a=useState(!!p.auto),open=a[0],setOpen=a[1],b=useState(0),ver=b[0],setVer=b[1],mvS=useState(null),mv=mvS[0],setMv=mvS[1];
   function upd(c,msg){saveCfg(c);setVer(ver+1);if(msg)p.toast(msg)}
   function allNames(){var o=[];SECS.forEach(function(x){x.c.forEach(function(y){o.push(normAr(y))})});o.push(normAr("أخرى"));return o}
   function clean(v){return (v||"").trim().replace(/\s+/g," ")}
-  function addCat(si){var v=prompt("اسم الخانة الجديدة:","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(allNames().indexOf(normAr(v))>-1){p.toast("الاسم ده موجود",3000);return}var c=cfgNow();c.s[si].c.push(v);c.nt.push(v);upd(c,"تمت إضافة "+v+" ✓")}
+  function addCat(si){var v=prompt("اسم القسم الجديد:","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(allNames().indexOf(normAr(v))>-1){p.toast("الاسم ده موجود",3000);return}var c=cfgNow();c.s[si].c.push(v);c.nt.push(v);upd(c,"تمت إضافة "+v+" ✓")}
   function moveCat(si,ci,gi){var c=cfgNow(),nm=c.s[si].c.splice(ci,1)[0];c.s[gi].c.push(nm);setMv(null);upd(c,"اتنقلت «"+nm+"» لـ "+c.s[gi].n+" ✓")}
   function moveNew(si,ci){var v=prompt("اسم المجموعة الجديدة:","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(SECS.some(function(x){return normAr(x.n)===normAr(v)})){p.toast("المجموعة دي موجودة، اختارها من فوق",3500);return}var c=cfgNow();c.s.push({n:v,k:nextColor(),c:[]});var nm=c.s[si].c.splice(ci,1)[0];c.s[c.s.length-1].c.push(nm);setMv(null);upd(c,"اتنقلت «"+nm+"» لمجموعة "+v+" ✓")}
   function renCat(si,ci){var old=SECS[si].c[ci],v=prompt("الاسم الجديد:",old);if(v===null)return;v=clean(v);if(!v||v===old)return;if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}var an=allNames();if(normAr(v)!==normAr(old)&&an.indexOf(normAr(v))>-1){p.toast("الاسم ده موجود",3000);return}
@@ -899,16 +891,16 @@ function CatsCard(p){var E=p.E,a=useState(!!p.auto),open=a[0],setOpen=a[1],b=use
   function addSub(c){var v=prompt("اسم النوع الفرعي تحت "+c+":","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(subOf(c).some(function(z){return normAr(z)===normAr(v)})){p.toast("الاسم ده موجود",3000);return}var k=cfgNow();k.sub=k.sub||{};k.sub[c]=(k.sub[c]||[]).concat([v]);upd(k,"تمت إضافة "+v+" تحت "+c+" ✓")}
   function renSub(c,i){var old=subOf(c)[i],v=prompt("الاسم الجديد:",old);if(v===null)return;v=clean(v);if(!v||v===old)return;if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(normAr(v)!==normAr(old)&&subOf(c).some(function(z){return normAr(z)===normAr(v)})){p.toast("الاسم ده موجود",3000);return}var k=cfgNow();k.sub[c][i]=v;p.save(E.map(function(x){return x.t==="o"&&x.c===c&&x.sc===old?Object.assign({},x,{sc:v}):x}));upd(k,"اتغير الاسم لـ "+v+" ✓")}
   function delSub(c,i){var old=subOf(c)[i];if(!confirm("تمسح النوع "+old+"؟\nالمصاريف القديمة هتفضل موجودة تحت "+c+"."))return;var k=cfgNow();k.sub[c].splice(i,1);if(!k.sub[c].length)delete k.sub[c];upd(k,"اتمسح "+old)}
-  function delCat(si,ci){var old=SECS[si].c[ci],n=E.filter(function(x){return x.t==="o"&&x.c===old}).length;if(!confirm("تمسح خانة "+old+"؟"+(n?"\nمصاريفها القديمة ("+n+") هتفضل موجودة وتظهر تحت أخرى.":"")))return;var c=cfgNow();if(c.sub)delete c.sub[old];c.s[si].c.splice(ci,1);c.nt=c.nt.filter(function(x){return x!==old});upd(c,"اتمسحت خانة "+old)}
-  function reset(){if(!confirm("ترجّع الخانات الأصلية؟\nالمصاريف المسجلة مش هتتمسح."))return;resetCfg();setVer(ver+1);p.toast("رجعت الخانات الأصلية ✓")}
+  function delCat(si,ci){var old=SECS[si].c[ci],n=E.filter(function(x){return x.t==="o"&&x.c===old}).length;if(!confirm("تمسح قسم "+old+"؟"+(n?"\nمصاريفها القديمة ("+n+") هتفضل موجودة وتظهر تحت أخرى.":"")))return;var c=cfgNow();if(c.sub)delete c.sub[old];c.s[si].c.splice(ci,1);c.nt=c.nt.filter(function(x){return x!==old});upd(c,"اتمسح قسم "+old)}
+  function reset(){if(!confirm("ترجّع الأقسام الأصلية؟\nالمصاريف المسجلة مش هتتمسح."))return;resetCfg();setVer(ver+1);p.toast("رجعت الأقسام الأصلية ✓")}
   function addGrp(){var v=prompt("اسم المجموعة الجديدة (مثلاً: شغل، دراسة):","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(SECS.some(function(x){return normAr(x.n)===normAr(v)})){p.toast("المجموعة دي موجودة",3000);return}var c=cfgNow();c.s.push({n:v,k:nextColor(),c:[]});upd(c,"تمت إضافة مجموعة "+v+" ✓")}
   function renGrp(si){var old=SECS[si].n,v=prompt("الاسم الجديد للمجموعة:",old);if(v===null)return;v=clean(v);if(!v||v===old)return;if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}var c=cfgNow();c.s[si].n=v;upd(c,"اتغير اسم المجموعة ✓")}
   var n=0;SECS.forEach(function(x){n+=x.c.length});
-  return h("div",{className:"glass card",id:"catsCard"},h("button",{className:"bkhead",id:"catsToggle",type:"button",onClick:function(){setOpen(!open)}},h("h2",{style:{margin:0}},"📂 خانات المصروفات ("+n+")"),h("span",null,open?"▾":"‹")),
-    open?h("div",{id:"catsBody"},h("div",{style:{fontSize:".85em",color:"var(--muted)"}},"زوّد، غيّر اسم، أو امسح أي خانة. المصاريف القديمة مبتتمسحش."),
+  return h("div",{className:"glass card",id:"catsCard"},h("button",{className:"bkhead",id:"catsToggle",type:"button",onClick:function(){setOpen(!open)}},h("h2",{style:{margin:0}},"📂 أقسام المصروفات ("+n+")"),h("span",null,open?"▾":"‹")),
+    open?h("div",{id:"catsBody"},h("div",{style:{fontSize:".85em",color:"var(--muted)"}},"زوّد، غيّر اسم، أو امسح أي قسم. المصاريف القديمة مبتتمسحش."),
       SECS.map(function(s,si){return h("div",{key:s.n},h("div",{className:"secl",style:{color:s.k}},s.n,h("button",{type:"button",className:"cbtn","data-rengrp":s.n,style:{marginInlineStart:8},onClick:function(){renGrp(si)}},"✏️")),
         s.c.map(function(c,ci){return h("div",{key:c,className:"cr catr"},h("span",null,c),h("span",null,h("button",{type:"button",className:"cbtn","data-ren":c,onClick:function(){renCat(si,ci)}},"✏️ غيّر"),h("button",{type:"button",className:"cbtn","data-del":c,onClick:function(){delCat(si,ci)}},"🗑 امسح"),h("button",{type:"button",className:"cbtn","data-mv":c,onClick:function(){setMv(mv===c?null:c)}},"📁 انقل"),h("button",{type:"button",className:"cbtn","data-addsub":c,onClick:function(){addSub(c)}},"➕ فرعي")))}).reduce(function(o,r,ci){o.push(r);if(mv===s.c[ci])o.push(h("div",{key:"mv"+s.c[ci],className:"inl"},h("div",{style:{marginBottom:8}},"انقل «"+s.c[ci]+"» لمجموعة:"),h("div",{className:"chips"},SECS.map(function(g,gi){return gi===si?null:h("button",{key:g.n,type:"button",className:"chip","data-mvto":g.n,style:{borderColor:g.k,color:g.k,background:"transparent"},onClick:function(){moveCat(si,ci,gi)}},g.n)}),h("button",{type:"button",className:"chip",id:"mvNew",onClick:function(){moveNew(si,ci)}},"➕ مجموعة جديدة"))));subOf(s.c[ci]).forEach(function(z,zi){o.push(h("div",{key:"s"+s.c[ci]+z,className:"cr catr",style:{paddingRight:28,opacity:.9}},h("span",null,"↳ "+z),h("span",null,h("button",{type:"button",className:"cbtn","data-rensub":z,onClick:function(){renSub(s.c[ci],zi)}},"✏️"),h("button",{type:"button",className:"cbtn","data-delsub":z,onClick:function(){delSub(s.c[ci],zi)}},"🗑"))))});return o},[]),
-        h("button",{type:"button",className:"btn l","data-add":s.n,onClick:function(){addCat(si)}},"➕ خانة جديدة في "+s.n))}),h("button",{type:"button",className:"btn n",id:"addGrp",onClick:addGrp},"➕ مجموعة جديدة (بلون جديد)")):null)}
+        h("button",{type:"button",className:"btn l","data-add":s.n,onClick:function(){addCat(si)}},"➕ قسم جديد في "+s.n))}),h("button",{type:"button",className:"btn n",id:"addGrp",onClick:addGrp},"➕ مجموعة جديدة (بلون جديد)")):null)}
 function SQCard(p){var a=useState(false),open=a[0],setOpen=a[1],b=useState(""),qq=b[0],setQq=b[1],c=useState(""),aa=c[0],setAa=c[1],d=useState(0),v=d[0],setV=d[1],has=!!getSQ();
   function inp(id,ph,val,fn){return h("input",{id:id,placeholder:ph,value:val,onChange:function(e){fn(e.target.value)},style:{width:"100%",boxSizing:"border-box",padding:12,fontSize:"1em",borderRadius:12,marginBottom:8,textAlign:"right"}})}
   function save(){var q=qq.trim(),an=aa.trim();if(!q||normAns(an).length<2){p.toast("اكتب السؤال وإجابة (حرفين على الأقل)",3500);return}
@@ -920,9 +912,9 @@ function SQCard(p){var a=useState(false),open=a[0],setOpen=a[1],b=useState(""),q
     :h("div",null,h("button",{className:"btn n",id:"sqOpen",type:"button",onClick:function(){setOpen(true)}},has?"تغيير السؤال":"عمل سؤال أمان"),has?h("button",{className:"btn r",id:"sqDel",type:"button",onClick:del},"مسح السؤال"):null))}
 function SettingsPage(q){var p=q.p;
   return h("div",null,h("button",{className:"back",id:"setBack",type:"button",onClick:q.back},"› رجوع"),h("h2",{style:{margin:"4px 0 0"}},"⚙️ الإعدادات"),
-    h("div",{className:"glass card"},h("h2",null,"🔒 قفل التطبيق"),h("button",{className:"btn r",id:"lockNow2",type:"button",onClick:p.lockNow},"اقفل دلوقتي")),
+    h(CatsCard,{E:p.E,save:p.save,toast:p.toast,auto:!CATS.length}),h("div",{className:"glass card"},h("h2",null,"🔒 قفل التطبيق"),h("button",{className:"btn r",id:"lockNow2",type:"button",onClick:p.lockNow},"اقفل دلوقتي")),
     h(DebtsCard,{E:p.E,save:p.save,toast:p.toast}),
-    h(SQCard,{toast:p.toast,askPin:p.askPin}),
+    h(SQCard,{toast:p.toast,askPin:p.askPin}),h("div",{className:"glass card"},h("h2",null,"📖 شرح التطبيق"),h("button",{className:"btn l",id:"guideBtn",type:"button",onClick:p.guide},"افتح الشرح")),
     h("div",{className:"glass card"},h("h2",null,"🔠 حجم الخط"),h("button",{className:"btn l",id:"fontBtn",type:"button",onClick:p.cycleFont},"الحجم: "+p.fontName+" (اضغط للتغيير)")),
     h("div",{className:"glass card"},h("h2",null,"🎨 الشكل"),h("button",{className:"btn l",id:"themeBtn",type:"button",onClick:function(e){var n=window.mfTheme==="dark"?"light":"dark";window.setTheme(n,1);e.currentTarget.textContent=n==="dark"?"🌙 داكن (اضغط للفاتح)":"☀️ فاتح (اضغط للداكن)"}},window.mfTheme==="dark"?"🌙 داكن (اضغط للفاتح)":"☀️ فاتح (اضغط للداكن)")),h(LowCard,{toast:p.toast}),h("div",{className:"glass card"},h("h2",null,"👤 الاسم: "+(p.nm||"")),h("button",{className:"btn n",id:"chName",type:"button",onClick:p.chName},"تغيير الاسم")),h("div",{className:"glass card"},h("h2",null,"🔐 الرقم السري"),h("button",{className:"btn n",id:"chPin",type:"button",onClick:p.changePin},"تغيير الرقم السري")),
     h(Backup,{E:p.E,save:p.save,toast:p.toast,initOpen:q.bk}))}
@@ -933,57 +925,57 @@ function HomeMain(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=
   var last=+(lsGet(LBK)||lsGet(SINCE)||Date.now()),needBk=E.length>0&&Date.now()-last>7*86400000;
   return h("div",null,
     needBk?h("div",{className:"remind",id:"remind"},h("div",null,"⏰ عدّى أسبوع من آخر نسخة احتياطية."),h("button",{className:"btn n",id:"remindGo",type:"button",onClick:function(){p.openSet(true)}},"💾 افتح النسخ الاحتياطي")):null,
-    !CATS.length?h("div",{className:"glass card",id:"noCatsCard"},h("h2",null,"📂 ضيف خاناتك الأول"),h("div",{style:{marginBottom:10}},"التطبيق فاضي. اعمل خاناتك (شغل، دراسة، طوارئ...) من «خانات المصروفات» تحت.")):null,
+    !CATS.length?h("div",{className:"glass card",id:"noCatsCard"},h("h2",null,"📂 ضيف أقسامك الأول"),h("div",{style:{marginBottom:10}},"التطبيق فاضي. اعمل أقسامك (شغل، دراسة، طوارئ...) من «الإعدادات ← أقسام المصروفات».",),h("button",{className:"btn n",id:"noCatsGo",type:"button",onClick:function(){p.openSet()}},"افتح الإعدادات ‹")):null,
     loanOk(E)?h("div",{className:"remind",id:"lowBanner"},h("div",null,"⚠ فلوسك قربت تخلص. المتبقي "+ar(sums(E).b)+" جنيه"+((+lsGet(LOWK)||0)>0?" (الحد الأدنى اللي حطيته "+ar(+lsGet(LOWK))+")":"")+". ممكن تطلب سلفة من حد، الزرار تحت.")):null,
-    h("button",{className:"btn g big",id:"todayBtn",type:"button",onClick:function(){p.openDay(today())}},"☀️ النهارده، سجّل مصروف اليوم"),
+    h("button",{className:"btn g big",id:"todayBtn",type:"button",onClick:function(){p.openDay(today())}},"☀️ سجّل مصروف النهارده"),
     h("button",{className:"btn l",id:"searchBtn",type:"button",style:{marginTop:12},onClick:p.openSearch},"🔎 دوّر في المصاريف"),
     h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"showInc",type:"button",onClick:function(){setShowInc(!showInc);setShowClr(false);setShowLoan(false);setShowRep(false)}},"➕ قبضت"),loanOk(E)?h("button",{className:"btn half a",id:"showLoan",type:"button",onClick:function(){setShowLoan(!showLoan);setShowInc(false);setShowClr(false);setShowRep(false)}},"🤝 تطلب سلف من حد؟"):null),
     h("button",{className:"btn r",id:"showClr",type:"button",onClick:function(){setShowClr(!showClr);setShowInc(false);setShowLoan(false);setShowRep(false)}},"🗑 مسح السجل"),
     showLoan&&loanOk(E)?h(LoanForm,{E:E,save:p.save,toast:p.toast,date:today(),onDone:function(){setShowLoan(false)}}):null,
-    h("button",{className:"btn a",id:"showRep",type:"button",style:{background:"linear-gradient(135deg,#4c6ef5,#3b5bdb)"},onClick:function(){setShowRep(!showRep);setShowInc(false);setShowClr(false)}},"📊 تقرير الشهر"),
     (function(){var dl=debtList(E),t=0;dl.forEach(function(d){t+=d.a});return dl.length?h("button",{type:"button",id:"debtsLink",className:"btn l",onClick:function(){p.openSet()}},"🤝 عليّ ديون: "+ar(t)+" جنيه ‹"):null})(),
-    showRep?h(ReportPanel,{E:E,toast:p.toast,askPin:p.askPin,close:function(){setShowRep(false)}}):null,
-    showInc?h("div",{className:"glass card"},h("h2",null,"قبضت كام؟"),h("label",null,"المبلغ (جنيه)"),h("input",{id:"ia",inputMode:"decimal",placeholder:"مثلاً 10000",autoFocus:true,value:ia,onChange:function(e){setIa(e.target.value)}}),h("label",null,"ملاحظة (اختياري)"),h("input",{id:"in",placeholder:"مثلاً المرتب",value:inn,onChange:function(e){setIn(e.target.value)}}),h("label",null,"التاريخ"),h("input",{id:"id",type:"date",value:idt,onChange:function(e){setId(e.target.value)}}),h("button",{className:"btn g",id:"addI",type:"button",onClick:addInc},"أضف للرصيد")):null,
+    showInc?h("div",{className:"glass card"},h("h2",null,"قبضت كام؟"),h("label",null,"المبلغ (جنيه)"),h("input",{id:"ia",inputMode:"decimal",placeholder:"مثلاً 10000",autoFocus:true,value:ia,onChange:function(e){setIa(e.target.value)}}),h("label",null,"ملاحظة (اختياري)"),h("input",{id:"in",placeholder:"اكتب هنا",value:inn,onChange:function(e){setIn(e.target.value)}}),h("label",null,"التاريخ"),h("input",{id:"id",type:"date",value:idt,onChange:function(e){setId(e.target.value)}}),h("button",{className:"btn g",id:"addI",type:"button",onClick:addInc},"أضف للرصيد")):null,
     showClr?h(ClearPanel,{E:E,save:p.save,toast:p.toast,close:function(){setShowClr(false)},askPin:p.askPin,backup:p.backupNow}):null,
     h("div",{className:"glass card"},h("h2",null,"📅 يوم تاني"),h("label",null,"التاريخ"),h("input",{id:"nd",type:"date",value:nd,onChange:function(e){setNd(e.target.value)}}),h("button",{className:"btn a",id:"openD",type:"button",onClick:function(){p.openDay(nd||today())}},"📅 افتح صفحة اليوم")),
-    h(CatsCard,{E:E,save:p.save,toast:p.toast,auto:!CATS.length}),
     h(DayList,{E:E,openDay:p.openDay}),
     h("div",{style:{textAlign:"center",marginTop:18}},h("button",{className:"gear",id:"gearBtn",type:"button","aria-label":"الإعدادات",onClick:p.openSet},"⚙️",h("span",null,"الإعدادات"))))}
 
 function MotionCard(p){var a=useState(function(){return lsGet("masrofy2.motion")!=="0"}),on=a[0],setOn=a[1];
   return h("div",{className:"glass card",id:"motionCard"},h("h2",null,"✨ تأثيرات الحركة"),h("div",{style:{marginBottom:8}},on?"شغالة (حركة خفيفة وانتقالات).":"مقفولة."),h("button",{className:"btn n",id:"motionBtn",type:"button",onClick:function(){var n=!on;lsSet("masrofy2.motion",n?"1":"0");try{document.documentElement.classList.toggle("nomo",!n)}catch(e){}setOn(n);p.toast(n?"اتفعلت تأثيرات الحركة ✓":"اتقفلت تأثيرات الحركة")}},on?"اقفل التأثيرات":"شغّل التأثيرات"))}
-function LowCard(p){var a=useState(function(){return lsGet(LOWK)||""}),v=a[0],setV=a[1];
-  return h("div",{className:"glass card"},h("h2",null,"⚠ الحد الأدنى للرصيد"),h("label",null,"لما المتبقي يوصل للرقم ده هنبّهك وتظهرلك خيار السلف (جنيه). سيبها فاضية للتنبيه التلقائي (٢٠٪ من الدخل)"),h("input",{id:"lowIn",inputMode:"numeric",placeholder:"مثلًا 500",value:v,onChange:function(e){setV(e.target.value.replace(/[^0-9]/g,""))}}),h("button",{className:"btn n",id:"lowOk",type:"button",onClick:function(){lsSet(LOWK,v);p.toast(v?"هنبّهك لما الباقي يقل عن "+ar(v):"رجع التنبيه التلقائي ✓")}},"حفظ"))}
-/* ---------- app ---------- */
+function LowCard(p){var a=useState(function(){return lsGet(LOWK)||""}),v=a[0],setV=a[1],b=useState(function(){return +lsGet(LOWP)||20}),pc=b[0],setPc=b[1];
+  return h("div",{className:"glass card lowc"},h("h2",null,"⚠ تنبيه الرصيد"),h("label",null,"نبّهني لما الباقي يقل عن نسبة من دخلي:"),h("div",{className:"pcv"},pc+"%"),h("input",{type:"range",id:"lowPct",dir:"ltr",min:5,max:50,step:5,value:pc,onChange:function(e){setPc(+e.target.value)}}),h("div",{className:"pcr",dir:"ltr"},h("span",null,"5%"),h("span",null,"50%")),h("div",{className:"pcn"},"💡 هيظهر تنبيه وخيار السلف لما الرصيد يقل عن النسبة دي."),
+    h("label",null,"أو حدد مبلغ بالجنيه بدل النسبة (اختياري):"),h("input",{id:"lowIn",inputMode:"numeric",placeholder:"مثلًا 500",value:v,onChange:function(e){setV(e.target.value.replace(/[^0-9]/g,""))}}),
+    h("button",{className:"btn n",id:"lowOk",type:"button",onClick:function(){lsSet(LOWK,v);lsSet(LOWP,pc);p.toast(v?"هنبّهك لما الباقي يقل عن "+ar(v)+" جنيه":"هنبّهك لما الباقي يقل عن "+pc+"% من دخلك")}},"حفظ التعديل ✓"))} /* ---------- app ---------- */
 
-function Wiz(p){var pdS=useState(""),pend=pdS[0],setPend=pdS[1];var a=useState("ask"),st=a[0],setSt=a[1],b=useState(""),v=b[0],setV=b[1],c=useState(""),cur=c[0],setCur=c[1],d=useState(""),err=d[0],setErr=d[1],e=useState(0),ver=e[0],setVer=e[1];
+function Wiz(p){var a1=useState(""),hv=a1[0],setHv=a1[1],a2=useState([]),items=a2[0],setItems=a2[1],a3=useState(""),iv=a3[0],setIv=a3[1],a4=useState(false),adding=a4[0],setAdding=a4[1],a5=useState(false),more=a5[0],setMore=a5[1],a6=useState(""),err=a6[0],setErr=a6[1],a7=useState(0),ver=a7[0],setVer=a7[1];
   function nm(x){return (x||"").trim().replace(/\s+/g," ")}
   function names(){var o=[];SECS.forEach(function(x){x.c.forEach(function(y){o.push(normAr(y))})});o.push(normAr("أخرى"));return o}
-  function addC(){var n=nm(v);if(!n){setErr("اكتب اسم الخانة");return}if(n.length>20){setErr("الاسم طويل (أقصى 20 حرف)");return}if(names().indexOf(normAr(n))>-1){setErr("الخانة دي موجودة");return}
-    setPend(n);setV("");setErr("");setSt("grp")}
-  function placeCat(gname){var n=pend,k=cfgNow(),g=null;for(var i=0;i<k.s.length;i++){if(normAr(k.s[i].n)===normAr(gname)){g=k.s[i];break}}
-    if(!g){var onlyEmpty=k.s.length===1&&!k.s[0].c.length;if(onlyEmpty){g=k.s[0];g.n=gname;g.k=PAL[0]}else{g={n:gname,k:nextColor(),c:[]};k.s.push(g)}}
-    g.c.push(n);k.nt.push(n);saveCfg(k);setCur(n);setPend("");setV("");setErr("");setSt("q");setVer(ver+1)}
-  function addGrpW(){var g=nm(v);if(!g){setErr("اكتب اسم المجموعة");return}if(g.length>20){setErr("الاسم طويل (أقصى 20 حرف)");return}placeCat(g)}
-  function addS(){var n=nm(v);if(!n){setErr("اكتب اسم الفرع");return}if(n.length>20){setErr("الاسم طويل (أقصى 20 حرف)");return}if((SUBS[cur]||[]).some(function(z){return normAr(z)===normAr(n)})){setErr("الفرع ده موجود");return}
-    var k=cfgNow();k.sub=k.sub||{};k.sub[cur]=(k.sub[cur]||[]).concat([n]);saveCfg(k);setV("");setErr("");setVer(ver+1)}
-  function chips(arr,id){return arr.length?h("div",{className:"chips",id:id,style:{margin:"8px 0"}},arr.map(function(x){return h("span",{key:x,className:"chip"},x)})):null}
-  var cats=CATS.slice(),subs=cur?(SUBS[cur]||[]):[];
-  function inp(ph,fn){return h("input",{id:"wzIn",placeholder:ph,value:v,maxLength:20,autoFocus:true,onChange:function(e){setV(e.target.value);setErr("")},onKeyDown:function(e){if(e.key==="Enter")fn()}})}
-  return h("div",{className:"wel",id:"wizard"},h("div",{style:{width:"100%",maxWidth:420}},
-    st==="ask"?h("div",null,h("h2",null,"📂 إيه الخانات اللي عايز تضيفها؟"),h("p",null,"مثلاً: شغل، دراسة، طوارئ. ضيف خانة واحدة كل مرة."),cats.length?h("div",null,h("small",null,"اللي أضفته:"),chips(cats,"wzCats")):null,inp("اسم الخانة",addC),err?h("div",{className:"err",id:"wzErr"},err):null,
-      h("button",{className:"btn g",id:"wzAdd",type:"button",onClick:addC},"➕ أضف الخانة"),
-      h("button",{className:"btn l",id:"wzDone",type:"button",onClick:p.onDone},cats.length?"خلصت ✓":"تخطّي، هضيفهم بعدين")):null,
-    st==="grp"?h("div",null,h("h2",null,"«"+pend+"» تحت أنهي مجموعة؟"),h("p",null,"المجموعة بتبقى عنوان ملوّن فوق الخانات (مثلاً: مصاريف الشغل)."),
-      (function(){var gs=SECS.filter(function(x){return x.c.length});return gs.length?h("div",{className:"chips",id:"wzGrps",style:{margin:"8px 0"}},gs.map(function(x){return h("button",{key:x.n,type:"button",className:"chip","data-g":x.n,style:{borderColor:x.k,color:x.k},onClick:function(){placeCat(x.n)}},x.n)})):null})(),
-      h("label",null,SECS.some(function(x){return x.c.length})?"أو مجموعة جديدة:":"اسم المجموعة:"),inp("مثلاً: مصاريف الشغل",addGrpW),err?h("div",{className:"err",id:"wzErr"},err):null,
-      h("button",{className:"btn g",id:"wzGrpOk",type:"button",onClick:addGrpW},"تمام")):null,
-    st==="q"?h("div",null,h("h2",null,"«"+cur+"» تمام ✓"),h("p",null,"عايز يبقى ليها أنواع فرعية؟ (مثلاً تحت شغل: مواصلات، أكل)"),
-      h("button",{className:"btn g",id:"wzSubYes",type:"button",onClick:function(){setSt("sub");setV("");setErr("")}},"أيوه، ضيف فروع"),
-      h("button",{className:"btn l",id:"wzSubNo",type:"button",onClick:function(){setSt("ask");setV("");setErr("")}},"لا، كمّل")):null,
-    st==="sub"?h("div",null,h("h2",null,"الفروع تحت «"+cur+"»"),subs.length?chips(subs,"wzSubs"):null,inp("اسم الفرع",addS),err?h("div",{className:"err",id:"wzErr"},err):null,
-      h("button",{className:"btn g",id:"wzSubAdd",type:"button",onClick:addS},"➕ أضف فرع"),
-      h("button",{className:"btn l",id:"wzSubDone",type:"button",onClick:function(){setSt("ask");setV("");setErr("")}},"خلصت الفروع ✓")):null))}
+  function bad(n,arr){if(!n)return "اكتب الاسم";if(n.length>20)return "الاسم طويل (أقصى 20 حرف)";if(names().indexOf(normAr(n))>-1||arr.some(function(z){return normAr(z)===normAr(n)}))return "الاسم ده موجود";return ""}
+  function addI(){var n=nm(iv);if(!n){setAdding(false);return}var e=bad(n,items);if(e){setErr(e);return}setItems(items.concat([n]));setIv("");setErr("")}
+  function save(more){var n=nm(hv),pend=nm(iv),l=items.slice();
+    if(!n&&!l.length&&!pend){if(more)setErr("اكتب اسم القسم الرئيسي");else p.onDone();return}
+    if(!n){setErr("اكتب اسم القسم الرئيسي");return}if(n.length>20){setErr("الاسم طويل (أقصى 20 حرف)");return}
+    if(pend){var e1=bad(pend,l);if(e1){setErr(e1);return}l.push(pend)}
+    var k=cfgNow(),f=null;for(var i=0;i<k.s.length;i++){if(normAr(k.s[i].n)===normAr(n)){f=k.s[i];break}}
+    if(!l.length){var e2=bad(n,[]);if(e2&&!f){setErr("القسم ده موجود");return}if(e2&&f){setErr("القسم ده موجود");return}l=[n]}
+    if(!f){if(k.s.length===1&&!k.s[0].c.length){f=k.s[0];f.n=n;f.k=PAL[0]}else{f={n:n,k:nextColor(),c:[]};k.s.push(f)}}
+    l.forEach(function(x){f.c.push(x);k.nt.push(x)});saveCfg(k);
+    if(more){setHv("");setItems([]);setIv("");setAdding(false);setErr("");setVer(ver+1)}else p.onDone()}
+  var gs=SECS.filter(function(x){return x.c.length}),hn=normAr(nm(hv)),col=PAL[0];
+  if(hn){var mt=SECS.filter(function(x){return normAr(x.n)===hn})[0];col=mt?mt.k:((SECS.length===1&&!SECS[0].c.length)?PAL[0]:nextColor())}
+  var sph=/فاتور|فواتير/.test(hn)?"مثال: فاتورة الكهرباء":/بيت|منزل/.test(hn)?"اكتب اللي تحتاجه":/شغل/.test(hn)?"مثال: المواصلات":"مثال: المواصلات";
+  return h("div",{className:"wel",id:"wizard"},h("div",{className:"sucard"},
+    h("button",{className:"wzx",id:"wzX",type:"button","aria-label":"إغلاق",onClick:p.onDone},"×"),
+    h("div",{className:"suhd"},window.MF_ART?h("img",{className:"suart",alt:"",src:window.MF_ART}):null,h("div",null,h("h2",null,"إضافة أقسام المصروفات"),h("p",null,"قم بتحديد الأقسام الرئيسية وتصنيفاتها الفرعية"))),
+    h("div",{className:"wzh"},h("small",null,"اسم القسم الرئيسي"),h("input",{id:"wzHdIn",style:{color:col},placeholder:"مثال: مصاريف الشغل",value:hv,maxLength:20,onChange:function(e){setHv(e.target.value);setErr("")}})),
+    h("div",{className:"wzex"},"مثال: مصاريف الشغل، مصاريف البيت، الفواتير"),
+    h("label",{className:"l2"},"الأقسام الفرعية (اختيارية)"),
+    h("div",{className:"wzbox"},items.length?h("div",{className:"chips wzr",id:"wzItems"},items.map(function(x){return h("span",{key:x,className:"chip",style:{borderColor:col,color:col}},x,h("button",{type:"button",className:"cx","aria-label":"حذف","data-x":x,onClick:function(){setItems(items.filter(function(y){return y!==x}))}},"×"))})):null,
+      adding?h("div",{className:"wzar"},h("input",{id:"wzIn",autoFocus:true,placeholder:sph,value:iv,maxLength:20,onChange:function(e){setIv(e.target.value);setErr("")},onKeyDown:function(e){if(e.key==="Enter")addI()}}),h("button",{type:"button",id:"wzAdd",onClick:addI},"أضف")):
+      h("button",{type:"button",className:"wzdash",id:"wzSubBtn",onClick:function(){setAdding(true)}},"إضافة قسم فرعي  +")),
+    err?h("div",{className:"err",id:"wzErr"},err):null,
+    h("button",{type:"button",className:"wzmore",id:"wzMore",onClick:function(){save(true)}},"➕ أضف قسم رئيسي تاني"),
+    h("button",{className:"btn g",id:"wzDone",type:"button",onClick:function(){save(false)}},"خلصت ✓"),
+    gs.length?h("div",{className:"wzl",id:"wzList"},h("small",null,"اللي أضفته:"),gs.map(function(x){return h("div",{key:x.n,className:"wzr2"},h("b",{style:{color:x.k}},x.n),h("span",null,x.c.filter(function(c){return c!==x.n}).join("، ")))})):null))}
 document.addEventListener("click",function(e){try{var b=e.target.closest&&e.target.closest(".bnav button");if(!b)return;var sv=b.querySelector("svg");if(!sv)return;sv.classList.remove("pop");void sv.getBoundingClientRect();sv.classList.add("pop");setTimeout(function(){sv.classList.remove("pop")},700)}catch(x){}},true);
 function navDir(d){try{var r=document.documentElement;r.setAttribute("data-nav",d);setTimeout(function(){r.removeAttribute("data-nav")},700)}catch(e){}}
 function ico(d){return h("svg",{width:26,height:26,viewBox:"0 0 24 24",fill:"currentColor","aria-hidden":"true"},h("path",{d:d}))}
@@ -1008,16 +1000,15 @@ function App(){
       h(Greeting,{name:nm}),
       h("div",{className:"top"},h("h1",null,"مصروف البيت"),h("div",{className:"hdr"},h("button",{className:"pill",id:"lockNow",type:"button",onClick:function(){setLocked(true)}},"🔒 قفل"),h("button",{className:"tgl",id:"themeTop",type:"button","aria-label":"تبديل الشكل",dangerouslySetInnerHTML:{__html:'<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'},onClick:function(){window.setTheme(window.mfTheme==="dark"?"light":"dark",1)}}))),
       h(Balance,{E:E,pop:pop%2===1&&false}),
-      day?h(DayPage,{E:E,day:day,save:save,toast:toast,askPin:function(cb){setAsk({kind:"confirm",cb:cb})},back:function(){setDay(null);window.scrollTo(0,0)}}):h(Home,{nav:nv,onTab:setTab,consume:function(){setNv(function(o){return {t:o.t,n:o.n,fresh:false}})},lockNow:function(){setLocked(true)},nm:nm,chName:function(){var v=prompt("اكتب اسمك:",nm);if(v===null)return;v=v.trim();if(!v)return;lsSet(NAMEK,v);setNm(v);toast("تم تغيير الاسم ✓")},E:E,save:save,toast:toast,openDay:function(k){setDay(k);window.scrollTo(0,0)},askPin:function(cb){setAsk({kind:"confirm",cb:cb})},changePin:function(){setAsk({kind:"change"})},backupNow:backupNow,cycleFont:cycleFont,fontName:FS[fi][0]})),
+      day?h(DayPage,{E:E,day:day,save:save,toast:toast,askPin:function(cb){setAsk({kind:"confirm",cb:cb})},back:function(){setDay(null);window.scrollTo(0,0)}}):h(Home,{nav:nv,onTab:setTab,consume:function(){setNv(function(o){return {t:o.t,n:o.n,fresh:false}})},lockNow:function(){setLocked(true)},nm:nm,chName:function(){var v=prompt("اكتب اسمك:",nm);if(v===null)return;v=v.trim();if(!v)return;lsSet(NAMEK,v);setNm(v);toast("تم تغيير الاسم ✓")},E:E,save:save,toast:toast,openDay:function(k){setDay(k);window.scrollTo(0,0)},askPin:function(cb){setAsk({kind:"confirm",cb:cb})},changePin:function(){setAsk({kind:"change"})},backupNow:backupNow,cycleFont:cycleFont,fontName:FS[fi][0],guide:function(){setWel(true);window.scrollTo(0,0)}})),
     lockEl,
-    (!locked&&!ask&&!su&&!wz)?h("div",{className:"bnav",id:"bnav"},h("button",{type:"button",id:"navHome",className:(!day&&tab!==1&&tab!==2)?"on":"",onClick:function(){navDir("home");setDay(null);setNv({t:0,n:nv.n+1,fresh:!!day});window.scrollTo(0,0)}},ico(ICO_HOME),"الرئيسية"),h("button",{type:"button",id:"navSet",className:(!day&&(tab===1||tab===2))?"on":"",onClick:function(){navDir("set");setDay(null);setNv({t:1,n:nv.n+1,fresh:!!day});window.scrollTo(0,0)}},ico(ICO_SET),"الإعدادات")):null,
-    (!locked&&!ask&&su)?h("div",{className:"wel",id:"setup15"},h("div",{style:{width:"100%",maxWidth:420}},h("h2",null,"👋 أهلاً بيك في مصروف البيت"),h("p",null,"اختار سؤال أمان تفتح بيه لو نسيت الرقم السري، واكتب اسمك:"),
-      h("label",null,"سؤال الأمان (لو نسيت الرقم السري)"),h("input",{id:"suQ",placeholder:"مثلاً: اسم أول مدرسة؟",value:suQ,maxLength:60,onChange:function(e){setSuQ(e.target.value)}}),
-      h("label",null,"إجابة السؤال"),h("input",{id:"suA",placeholder:"اكتب الإجابة",value:suA,onChange:function(e){setSuA(e.target.value)}}),
-      h("label",null,"اسم المستخدم"),h("input",{id:"suName",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),
+    (!locked&&!ask&&!su&&!wz)?h("div",{className:"bnav",id:"bnav"},h("button",{type:"button",id:"navHome",className:(!day&&tab!==1&&tab!==2&&tab!==4)?"on":"",onClick:function(){navDir("home");setDay(null);setNv({t:0,n:nv.n+1,fresh:!!day});window.scrollTo(0,0)}},ico(ICO_HOME),"الرئيسية"),h("button",{type:"button",id:"navRep",className:(!day&&tab===4)?"on":"",onClick:function(){navDir("set");setDay(null);setNv({t:4,n:nv.n+1,fresh:!!day});window.scrollTo(0,0)}},ico("M5 9h3v10H5zm5.5-5h3v15h-3zM16 13h3v6h-3z"),"التقارير"),h("button",{type:"button",id:"navSet",className:(!day&&(tab===1||tab===2))?"on":"",onClick:function(){navDir("set");setDay(null);setNv({t:1,n:nv.n+1,fresh:!!day});window.scrollTo(0,0)}},ico(ICO_SET),"الإعدادات")):null,
+    (!locked&&!ask&&su)?h("div",{className:"wel",id:"setup15"},h("div",{className:"sucard"},h("div",{className:"suhd"},window.MF_ART?h("img",{className:"suart",alt:"",src:window.MF_ART}):null,h("div",null,h("h2",null,"👋 أهلاً بيك في مصروف البيت"),h("p",null,"أمن حسابك بسؤال سري تقدر تفتكره لو نسيت الرقم السري"))),
+      h("label",{className:"l1"},"سؤال الأمان"),h("input",{id:"suQ",placeholder:"مثلاً: ما اسم أول مدرسة؟",value:suQ,maxLength:60,onChange:function(e){setSuQ(e.target.value)}}),
+      h("label",{className:"l2"},"إجابة السؤال"),h("input",{id:"suA",placeholder:"اكتب الإجابة",value:suA,onChange:function(e){setSuA(e.target.value)}}),
+      h("label",{className:"l3"},"اسم المستخدم"),h("input",{id:"suName",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),
       suE?h("div",{className:"err",id:"suErr"},suE):null,
-      h("button",{className:"btn g",id:"suOk",type:"button",onClick:function(){var n=nmIn.trim(),q=suQ.trim(),an=suA.trim();if(!n){setSuE("اكتب اسم المستخدم");return}if(!q){setSuE("اكتب سؤال الأمان");return}if(normAns(an).length<2){setSuE("اكتب إجابة (حرفين على الأقل)");return}
-        makeSQ(q,an).then(function(r){store(SQK,r);lsSet(NAMEK,n);setNm(n);lsSet(SETK,"done");try{localStorage.removeItem(FRESHK)}catch(x){}setSu(false);setSuE("")})}},"كمّل ✓"))):(!locked&&!ask&&wz)?h(Wiz,{onDone:function(){try{localStorage.removeItem(WIZK)}catch(x){}setWz(false);toast("تمام ✓ تقدر تضيف أو تمسح خانات من «خانات المصروفات» في الرئيسية",3500)}}):(!locked&&!ask&&!nm)?h("div",{className:"wel",id:"nameAsk"},h("div",null,h("h2",null,"اكتب اسمك"),h("input",{id:"nameIn",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),h("button",{className:"btn g",id:"nameOk",type:"button",onClick:function(){var v=nmIn.trim();if(!v)return;lsSet(NAMEK,v);setNm(v)}},"تمام ✓"))):(!locked&&!ask&&wel)?h("div",{className:"wel",id:"welcome"},h("div",null,h("h2",null,"👋 أهلاً بيك"),h("p",null,"0️⃣ من ",h("b",null,"⚙️ الإعدادات")," ضيف خاناتك (شغل، دراسة، طوارئ...)."),h("p",null,"1️⃣ اضغط ",h("b",null,"➕ قبضت")," وسجّل المرتب."),h("p",null,"2️⃣ اضغط ",h("b",null,"☀️ النهارده")," علشان تفتح صفحة اليوم."),h("p",null,"3️⃣ اضغط على نوع المصروف (أكل، مواصلات...) واكتب المبلغ."),h("p",{style:{color:"var(--muted)",fontSize:".85em"}},"الباقي بيتحسب لوحده، وتقدر تشوف تقرير الشهر."),h("button",{className:"btn g",id:"welOk",type:"button",onClick:function(){lsSet(WEL,1);setWel(false)}},"فهمت ✓"))):null,
+      h("button",{className:"btn g",id:"suOk",type:"button",onClick:function(){var n=nmIn.trim(),q=suQ.trim(),an=suA.trim();if(!n){setSuE("اكتب اسم المستخدم");return}var ok=q&&normAns(an).length>=2;function fin(){lsSet(NAMEK,n);setNm(n);lsSet(SETK,"done");try{localStorage.removeItem(FRESHK)}catch(x){}setSu(false);setSuE("")}if(!ok&&!window.__suW){window.__suW=1;setSuE("لأمانك املا كل الحقول، علشان لو نسيت الرقم السري تقدر تفتح التطبيق بسؤال الأمان");return}if(ok)makeSQ(q,an).then(function(r){store(SQK,r);fin()});else fin()}},"كمل ✓"))):(!locked&&!ask&&wz)?h(Wiz,{onDone:function(){try{localStorage.removeItem(WIZK)}catch(x){}setWz(false);toast("تمام ✓ تقدر تضيف أو تمسح أقسام من «أقسام المصروفات» في الرئيسية",3500)}}):(!locked&&!ask&&!nm)?h("div",{className:"wel",id:"nameAsk"},h("div",null,h("h2",null,"اكتب اسمك"),h("input",{id:"nameIn",placeholder:"اكتب اسمك",value:nmIn,maxLength:20,onChange:function(e){setNmIn(e.target.value)}}),h("button",{className:"btn g",id:"nameOk",type:"button",onClick:function(){var v=nmIn.trim();if(!v)return;lsSet(NAMEK,v);setNm(v)}},"تمام ✓"))):(!locked&&!ask&&wel)?h(window.MFGuide,{h:h,useState:useState,onDone:function(){lsSet(WEL,1);setWel(false)}}):null,
     toastObj?h("div",{className:"toast",id:"toast",key:toastObj.id},toastObj.m,toastObj.act?h("button",{type:"button",id:"undoBtn",className:"undo",onClick:function(){var f=toastObj.act.fn;setToastObj(null);f()}},toastObj.act.label):null):null)}
 ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 try{document.documentElement.classList.remove("nomo","lite")}catch(e){}
@@ -1030,4 +1021,4 @@ new MutationObserver(sched).observe(document.getElementById("root"),{childList:t
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
-</html>
+ </html>
