@@ -84,7 +84,7 @@ textarea{height:100px;font-size:.75em}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,30px)}}
 .rep-r{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid rgba(0,0,0,.07)}
 .rep-sec{display:flex;justify-content:space-between;padding:10px 12px;margin-top:10px;border-radius:12px;font-weight:700}
-.rep-r.it1{padding-right:22px}.rep-r.it2{padding-right:40px}
+
 .rep-t{font-weight:700;margin-top:16px;font-size:1.05em}
 .bkhead{display:flex;justify-content:space-between;align-items:center;cursor:pointer;width:100%;border:0;background:none;font:inherit;padding:0;text-align:right;color:inherit}
 @media print{#sRep,#sRep *{color:#000!important;box-shadow:none!important}#sRep{position:absolute;top:0;left:0;right:0;background:#fff!important;padding:12px}#sRep .srow,#sRep .glass{background:#fff!important;border:1px solid #bbb}body.sprint #repCard{display:none}body *{visibility:hidden}#sRep,#sRep *{visibility:visible}#repCard,#repCard *{visibility:visible}#repCard{position:absolute;top:0;left:0;right:0;box-shadow:none;background:#fff}#repCard .noprint{display:none!important}}
@@ -206,7 +206,7 @@ html .bnav button.on{color:#3d5afe}
 .sec{color:#1b2347}
 </style><style>
 
-html .chip{font-weight:700!important}html .chip[style*='color: rgb(255, 255, 255)']{font-weight:800!important}html .secl{font-weight:800!important}html .sec b{font-weight:800}html .cr b,html .catsgrp b{font-weight:800}
+html .chip{font-weight:700!important}html .chip[style*='color: rgb(255, 255, 255)']{font-weight:800!important}html .secl{font-weight:800!important}html .sec b{font-weight:800}html .cr b
 .tgl{width:44px;height:44px;display:grid;place-items:center;padding:0;background:transparent;border:1.5px solid rgba(140,155,230,.4);border-radius:12px;color:inherit;cursor:pointer;margin-inline-start:10px;flex:none}
 html[data-mf=dark] .tgl{color:#ffd166}html[data-mf=light] .tgl{color:#3d4a99;background:#fff}
 .tgl svg{display:block;width:22px;height:22px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
@@ -736,14 +736,13 @@ function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,
   var a=useState(keys[0]||null),k=a[0],setK=a[1],b=useState(null),img=b[0],setImg=b[1],cq=useState(0),cl_=cq[0],setCl=cq[1];
   if(!keys.length)return h("div",{className:"glass card",id:"repCard"},h("div",{className:"empty"},"مفيش حاجة تتعمل لها تقرير."),h("button",{className:"btn l",id:"repClose",type:"button",onClick:p.close},"إغلاق"));
   var kk=k&&ms[k]?k:keys[0],R=repRows(E,kk),T=repText(R);
-  function copy(){var done=function(){p.toast("تم نسخ التقرير ✓ الصقه في الواتساب",3000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(done,function(){prompt("انسخ التقرير:",T)});else prompt("انسخ التقرير:",T)}
   function share(){if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("المشاركة مش مدعومة هنا، اتنسخ التقرير بدلها ✓",3500)}}
   function image(){var u=repImage(R);setImg(u);try{var a=document.createElement("a");a.href=u;a.download="تقرير-"+kk+".png";document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){}}
   return h("div",{className:"glass card",id:"repCard"},
     h("div",{className:"noprint"},h("div",{className:"cico",dangerouslySetInnerHTML:{__html:window.MF_ICO.chart}}),h("h2",{className:"cttl"},"تقرير الشهر"),h("div",{style:{color:"var(--muted)"}},"اختار الشهر:"),
       h("div",{className:"chips",style:{margin:"8px 0"}},keys.map(function(m){var on=m===kk;return h("button",{key:m,type:"button",className:"chip","data-rm":m,onClick:function(){setK(m);setImg(null)},style:on?{background:"#4c6ef5",color:"#fff",borderColor:"#4c6ef5"}:{borderColor:"#c7cdea"}},mlabel(m))}))),
     h("div",{id:"repBody"},repNodes(R)),
-    h("div",{className:"noprint"},h("div",{className:"btns"},h("button",{className:"btn half g",id:"repCopy",type:"button",onClick:copy},"انسخ للواتساب"),h("button",{className:"btn half n",id:"repShare",type:"button",onClick:share},"مشاركة")),
+    h("div",{className:"noprint"},h("div",{className:"btns"},h("button",{className:"btn half g",id:"repCopy",type:"button",onClick:function(){sendWA(T,p.toast)}},"ابعت واتساب"),h("button",{className:"btn half n",id:"repShare",type:"button",onClick:share},"مشاركة")),
       h("div",{className:"btns"},h("button",{className:"btn half l",id:"repImg",type:"button",onClick:image},"احفظ كصورة"),h("button",{className:"btn half l",id:"repPrint",type:"button",onClick:function(){window.print()}},"طباعة / PDF")),
       (function(){var cl=closedList().filter(function(x){return x.m===kk})[0];var bal=R.filter(function(z){return z.t==="kv"&&z.bold})[0];
         return cl?h("div",{className:"glass card",id:"closedInfo"},h("div",null,"🔒 الشهر ده مقفول، والمتبقي "+ar(bal?bal.v:0)+" جنيه هو أول رصيد "+mlabel(nextM(kk))+"."),h("button",{className:"btn l",id:"reopenM",type:"button",onClick:function(){p.askPin(function(){reopenMonth(kk);setCl(cl_+1);p.toast("اتفتح الشهر لحد ما تقفل التطبيق ✓",3500)})}},"فتح الشهر (بالرقم السري)"))
@@ -751,15 +750,23 @@ function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,
       img?h("div",null,h("div",{style:{marginTop:12}},"الصورة جاهزة. اضغط عليها مطولاً واحفظها أو ابعتها."),h("img",{id:"repImgEl",alt:"تقرير",src:img,style:{width:"100%",border:"2px solid #c7cdea",borderRadius:12,marginTop:8}})):null,
       h("button",{className:"btn l",id:"repClose",type:"button",onClick:p.close},"إغلاق")))}
 /* ---------- backup ---------- */
+function sendWA(t,toast){var A=window.AndroidApp;if(A&&A.shareWA&&t.length<60000){A.shareWA(t);toast("اختار المحادثة واضغط إرسال",5000)}else if(A&&A.share)A.share(t);else if(navigator.share)navigator.share({text:t}).catch(function(){});else if(t.length<1500)window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);toast("اتنسخ التقرير. افتح واتساب والصق",4000)}}
 function backupText(E){var o={app:"masrofy",v:1,t:Date.now(),data:E};try{if(localStorage.getItem(CFGK))o.cats=cfgNow()}catch(e){}return JSON.stringify(o)}
 function Backup(p){var oo=useState(!!p.initOpen),openB=oo[0],setOpenB=oo[1],a=useState(""),txt=a[0],setTxt=a[1],b=useState(false),sure=b[0],setSure=b[1],dn=useState(null),done=dn[0],setDone=dn[1];
   function copy(){var t=backupText(p.E);setTxt(t);markBackup();var done=function(){setDone({k:"bk",t:Date.now(),c:1})};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done()}
+  function wa(){var t=backupText(p.E);markBackup();var A=window.AndroidApp;
+    if(A&&A.shareWA&&t.length<60000){A.shareWA(t);p.toast("اختار المحادثة (أو رقمك) واضغط إرسال",5000);return}
+    if(A&&A.saveFile){A.saveFile("masrouf-backup-"+today()+".json",t);p.toast("النسخة كبيرة. اتحفظت ملف في التنزيلات، ابعته من واتساب (ارفاق ← مستند)",6000);return}
+    if(navigator.share){navigator.share({text:t}).then(function(){setDone({k:"bk",t:Date.now()})},function(){});return}
+    if(t.length<1500){window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");setDone({k:"bk",t:Date.now()});return}
+    copy();p.toast("اتنسخت. افتح واتساب والصق النسخة",5000)}
   function file(){markBackup();try{var bl=new Blob([backupText(p.E)],{type:"application/json"});var x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="masrouf-backup-"+today()+".json";document.body.appendChild(x);x.click();document.body.removeChild(x);setDone({k:"bk",t:Date.now()})}catch(e){p.toast("التحميل مش شغال هنا، استخدم النسخ")}}
   function pick(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){setTxt(r.result);p.toast("الملف اتقرا، دوس استرجع")};r.readAsText(f)}
   function parse(){try{var o=JSON.parse(txt);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr)||arr.some(function(x){return !(x&&typeof x.a==="number"&&x.d&&(x.t==="i"||x.t==="o"))}))throw 0;if(!okList(arr))throw 1;return arr}catch(e){p.toast(e===1?"النسخة دي رصيدها بالسالب، مش هينفع":"النص مش نسخة صحيحة",3500);return null}}
   function restore(){if(!sure){if(parse()){setSure(true);setTimeout(function(){setSure(false)},5000)}return}var arr=parse();setSure(false);var bt=0;if(arr){try{var o2=JSON.parse(txt);bt=+(o2&&o2.t)||0;if(o2&&o2.cats&&cfgOk(o2.cats))saveCfg(o2.cats);}catch(e){}p.save(arr);setDone({t:bt,n:arr.length})}}
   return h("div",{className:"glass card"},h("button",{className:"bkhead",id:"bkToggle",type:"button",onClick:function(){setOpenB(!openB)}},h("h2",{style:{margin:0}},"💾 نسخة احتياطية"),h("span",null,openB?"▾":"‹")),openB?h("div",{id:"bkBody"},h("div",{className:"cico",dangerouslySetInnerHTML:{__html:window.MF_ICO.cloud}}),h("h3",{className:"cttl"},"احفظ بياناتك بأمان"),h("div",{style:{fontSize:".85em",color:"var(--muted)"}},"احفظ نسخة من حساباتك عشان لو الموبايل اتغير أو المتصفح اتمسح."),
+    h("button",{className:"btn g",id:"bkWa",type:"button",onClick:wa,style:{marginTop:8}},"📲 ابعت النسخة على واتساب"),
     h("div",{className:"btns"},h("button",{className:"btn half g",id:"bkCopy",type:"button",onClick:copy},"انسخ البيانات"),h("button",{className:"btn half n",id:"bkFile",type:"button",onClick:file},"حمّل ملف")),
     h("label",null,"للاسترجاع: ألصق النص هنا أو اختار ملف"),h("textarea",{id:"bkText",value:txt,onChange:function(e){setTxt(e.target.value)},placeholder:"النص المنسوخ بيظهر هنا"}),
     h("input",{type:"file",accept:".json,.txt,application/json,text/plain",onChange:pick,style:{marginTop:8}}),
@@ -829,8 +836,6 @@ function DayPage(p){var E=p.E,k=p.day,cvs=useState(0),cv=cvs[0],setCv=cvs[1],cls
       h("div",{className:"cr",style:{border:0,fontSize:"1.2em",marginTop:6}},h("b",null,"المتبقي آخر اليوم"),h("b",{id:"dayleft",style:{color:left<0?"#d6443f":"#0b8f69"}},ar(left)+" جنيه"))),
     h("div",{className:"glass card",id:"frm",style:ed?{outline:"3px solid #e8890c"}:null},h("h2",null,ed?"✎ تعديل مصروف":"صرفت إيه؟"),
       clsd?h("div",{className:"glass card",id:"closedBanner"},h("div",null,"🔒 الشهر ده مقفول. مينفعش تضيف عليه غير بعد ما تفتحه بالرقم السري."),h("button",{className:"btn l",id:"openClosed",type:"button",onClick:function(){p.askPin(function(){reopenMonth(k.slice(0,7));setCv(cv+1);p.toast("اتفتح الشهر لحد ما تقفل التطبيق ✓",3500)})}},"فتح الشهر")):null,
-      (function(){var la=null;for(var q=E.length-1;q>=0;q--){if(E[q].t==="o"&&CATS.indexOf(E[q].c)>-1){la=E[q];break}}
-        return false&&!ed&&la&&!cat&&!clsd?h("button",{type:"button",id:"repeatBtn",className:"btn l",onClick:function(){setCat(la.c);setAmt(String(la.a));setNote(noteOk(la.c)?(la.n||""):"")}},"🔁 كرر آخر مصروف: "+la.c+" "+ar(la.a)):null})(),
       (!clsd&&!CATS.length)?h("div",{className:"empty",id:"noCats"},"مفيش أقسام لسه. ضيف أقسامك من الإعدادات الأول."):null,
       chipSecs.map(function(s){return h("div",{key:s.n},h("div",{className:"secl",style:{color:s.k}},s.n),h("div",{className:"chips"},s.c.map(function(c){var on=c===cat;return h("button",{key:c,type:"button",className:"chip","data-c":c,style:{borderColor:s.k,background:on?s.k:"transparent",color:on?"#fff":undefined,fontWeight:on?700:400,boxShadow:on?"0 6px 16px "+s.k+"66":"none",transform:on?"scale(1.04)":undefined},onClick:function(){pick(c)}},c)})),
         cat&&s.c.indexOf(cat)>-1?h("div",{className:"inl",id:"inl",style:{borderColor:s.k,background:s.k+"18",boxShadow:"0 6px 22px "+s.k+"30"}},
@@ -881,7 +886,7 @@ function SearchPage(q){var p=q.p,E=p.E,a=useState(""),v=a[0],setV=a[1];
       h("div",{id:"sRep"},h("h2",{style:{margin:"12px 0 4px"}},"تقرير: "+v.trim()),
       h("div",{className:"glass card",id:"sSum"},h("div",null,"عدد المرات: ",h("b",null,res.length)),out?h("div",null,"إجمالي اللي اتدفع: ",h("b",null,ar(out)+" جنيه")):null,inc?h("div",null,"إجمالي اللي اتقبض: ",h("b",null,ar(inc)+" جنيه")):null,h("div",null,"آخر مرة: ",h("b",null,dayName(last)),ago===0?" (النهارده)":ago===1?" (امبارح)":" (من "+ago+" يوم)")),
       res.map(function(x){return h("button",{type:"button",className:"srow",key:x.id,onClick:function(){p.openDay(x.d)}},h("span",{className:"sd"},dayName(x.d)),h("span",{className:"sw"},whatOf(x)+(x.n?" ("+x.n+")":"")),h("b",{className:x.t==="i"?"sp":"sn"},(x.t==="i"?"+":"-")+ar(x.a)+" جنيه"))})),
-      h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"sCopy",type:"button",onClick:function(){var done=function(){p.toast("تم نسخ التقرير ✓ الصقه في الواتساب",3000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(done,function(){prompt("انسخ التقرير:",T)});else prompt("انسخ التقرير:",T)}},"انسخ للواتساب"),h("button",{className:"btn half n",id:"sShare",type:"button",onClick:function(){if(window.AndroidApp)AndroidApp.share(T);else if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("اتنسخ التقرير ✓",3000)}}},"ابعت")),
+      h("div",{className:"btns",style:{marginTop:12}},h("button",{className:"btn half g",id:"sCopy",type:"button",onClick:function(){sendWA(T,p.toast)}},"ابعت واتساب"),h("button",{className:"btn half n",id:"sShare",type:"button",onClick:function(){if(window.AndroidApp)AndroidApp.share(T);else if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("اتنسخ التقرير ✓",3000)}}},"ابعت")),
       h("button",{className:"btn l",id:"sPrint",type:"button",onClick:doPrint},"🖨 طباعة / PDF")))}
 function RepTab(q){var p=q.p,m=useState(0),mode=m[0],setMode=m[1];
   var tabs=h("div",{className:"rtabs"},h("button",{type:"button",id:"rtMonth",className:mode===0?"on":"",onClick:function(){setMode(0)}},"📊 تقرير الشهر"),h("button",{type:"button",id:"rtWord",className:mode===1?"on":"",onClick:function(){setMode(1)}},"🔎 تقرير بالكلمة"));
@@ -896,9 +901,6 @@ function CatsCard(p){var E=p.E,a=useState(!!p.auto),open=a[0],setOpen=a[1],b=use
   function renCat(si,ci){var old=SECS[si].c[ci],v=prompt("الاسم الجديد:",old);if(v===null)return;v=clean(v);if(!v||v===old)return;if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}var an=allNames();if(normAr(v)!==normAr(old)&&an.indexOf(normAr(v))>-1){p.toast("الاسم ده موجود",3000);return}
     var c=cfgNow();if(c.sub&&c.sub[old]){c.sub[v]=c.sub[old];delete c.sub[old]}c.s[si].c[ci]=v;c.nt=c.nt.map(function(x){return x===old?v:x});var before=E;p.save(E.map(function(x){return x.t==="o"&&x.c===old?Object.assign({},x,{c:v}):x}));upd(c,"اتغير الاسم لـ "+v+" وكل مصاريفها القديمة اتنقلت معاه ✓")}
   function subOf(c){return SUBS[c]||[]}
-  function addSub(c){var v=prompt("اسم البند الجديد جوّه "+c+":","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(subOf(c).some(function(z){return normAr(z)===normAr(v)})){p.toast("الاسم ده موجود",3000);return}var k=cfgNow();k.sub=k.sub||{};k.sub[c]=(k.sub[c]||[]).concat([v]);upd(k,"تمت إضافة "+v+" تحت "+c+" ✓")}
-  function renSub(c,i){var old=subOf(c)[i],v=prompt("الاسم الجديد:",old);if(v===null)return;v=clean(v);if(!v||v===old)return;if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(normAr(v)!==normAr(old)&&subOf(c).some(function(z){return normAr(z)===normAr(v)})){p.toast("الاسم ده موجود",3000);return}var k=cfgNow();k.sub[c][i]=v;p.save(E.map(function(x){return x.t==="o"&&x.c===c&&x.sc===old?Object.assign({},x,{sc:v}):x}));upd(k,"اتغير الاسم لـ "+v+" ✓")}
-  function delSub(c,i){var old=subOf(c)[i];if(!confirm("تمسح النوع "+old+"؟\nالمصاريف القديمة هتفضل موجودة تحت "+c+"."))return;var k=cfgNow();k.sub[c].splice(i,1);if(!k.sub[c].length)delete k.sub[c];upd(k,"اتمسح "+old)}
   function delCat(si,ci){var old=SECS[si].c[ci],n=E.filter(function(x){return x.t==="o"&&x.c===old}).length;if(!confirm("تمسح قسم "+old+"؟"+(n?"\nمصاريفها القديمة ("+n+") هتفضل موجودة وتظهر تحت أخرى.":"")))return;var c=cfgNow();if(c.sub)delete c.sub[old];c.s[si].c.splice(ci,1);c.nt=c.nt.filter(function(x){return x!==old});upd(c,"اتمسح قسم "+old)}
   function reset(){if(!confirm("ترجّع الأقسام الأصلية؟\nالمصاريف المسجلة مش هتتمسح."))return;resetCfg();setVer(ver+1);p.toast("رجعت الأقسام الأصلية ✓")}
   function addGrp(){var v=prompt("اسم المجموعة الجديدة (مثلاً: شغل، دراسة):","");if(v===null)return;v=clean(v);if(!v){p.toast("اكتب الاسم");return}if(v.length>20){p.toast("الاسم طويل (أقصى 20 حرف)");return}if(SECS.some(function(x){return normAr(x.n)===normAr(v)})){p.toast("المجموعة دي موجودة",3000);return}var c=cfgNow();c.s.push({n:v,k:nextColor(),c:[]});upd(c,"تمت إضافة مجموعة "+v+" ✓")}
@@ -961,8 +963,6 @@ function HomeMain(p){var E=p.E,a=useState(false),showInc=a[0],setShowInc=a[1],b=
     h(DayList,{E:E,openDay:p.openDay}),
     h("div",{style:{textAlign:"center",marginTop:18}},h("button",{className:"gear",id:"gearBtn",type:"button","aria-label":"الإعدادات",onClick:p.openSet},"⚙️",h("span",null,"الإعدادات"))))}
 
-function MotionCard(p){var a=useState(function(){return lsGet("masrofy2.motion")!=="0"}),on=a[0],setOn=a[1];
-  return h("div",{className:"glass card",id:"motionCard"},h("h2",null,"✨ تأثيرات الحركة"),h("div",{style:{marginBottom:8}},on?"شغالة (حركة خفيفة وانتقالات).":"مقفولة."),h("button",{className:"btn n",id:"motionBtn",type:"button",onClick:function(){var n=!on;lsSet("masrofy2.motion",n?"1":"0");try{document.documentElement.classList.toggle("nomo",!n)}catch(e){}setOn(n);p.toast(n?"اتفعلت تأثيرات الحركة ✓":"اتقفلت تأثيرات الحركة")}},on?"اقفل التأثيرات":"شغّل التأثيرات"))}
 function LowCard(p){var a=useState(function(){return lsGet(LOWK)||""}),v=a[0],setV=a[1],b=useState(function(){return +lsGet(LOWP)||20}),pc=b[0],setPc=b[1];
   return h("div",{className:"glass card lowc"},h("h2",null,"⚠ تنبيه الرصيد"),h("label",null,"نبّهني لما الباقي يقل عن نسبة من دخلي:"),h("div",{className:"pcv"},pc+"%"),h("input",{type:"range",id:"lowPct",dir:"ltr",min:5,max:50,step:5,value:pc,onChange:function(e){setPc(+e.target.value)}}),h("div",{className:"pcr",dir:"ltr"},h("span",null,"5%"),h("span",null,"50%")),h("div",{className:"pcn"},"💡 هيظهر تنبيه وخيار السلف لما الرصيد يقل عن النسبة دي."),
     h("label",null,"أو حدد مبلغ بالجنيه بدل النسبة (اختياري):"),h("input",{id:"lowIn",inputMode:"numeric",placeholder:"مثلًا 500",value:v,onChange:function(e){setV(e.target.value.replace(/[^0-9]/g,""))}}),
