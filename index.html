@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1530">
+<meta name="theme-color" content="#0d1530"><script>try{if(localStorage.getItem("masrofy.lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>مصروف البيت</title>
@@ -735,7 +735,7 @@ function repNodes(R){return R.map(function(r,i){
 function ReportPanel(p){var E=p.E,ms={};E.forEach(function(x){var k=x.d.slice(0,7);ms[k]=1});var keys=Object.keys(ms).sort().reverse();
   var a=useState(keys[0]||null),k=a[0],setK=a[1],b=useState(null),img=b[0],setImg=b[1],cq=useState(0),cl_=cq[0],setCl=cq[1];
   if(!keys.length)return h("div",{className:"glass card",id:"repCard"},h("div",{className:"empty"},"مفيش حاجة تتعمل لها تقرير."),h("button",{className:"btn l",id:"repClose",type:"button",onClick:p.close},"إغلاق"));
-  var kk=k&&ms[k]?k:keys[0],R=repRows(E,kk),T=repText(R);
+  var kk=k&&ms[k]?k:keys[0],R=repRows(E,kk),T=repText(R);T=(window.MFTR?window.MFTR(T):T);
   function share(){if(navigator.share)navigator.share({text:T}).catch(function(){});else{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T);p.toast("المشاركة مش مدعومة هنا، اتنسخ التقرير بدلها ✓",3500)}}
   function image(){var u=window.MFImg?window.MFImg(E,kk,R):repImage(R);setImg(u);try{var a=document.createElement("a");a.href=u;a.download="تقرير-"+kk+".png";document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){}}
   return h("div",{className:"glass card",id:"repCard"},
@@ -851,7 +851,7 @@ function DayPage(p){var E=p.E,k=p.day,cvs=useState(0),cv=cvs[0],setCv=cvs[1],cls
 
 /* ---------- home ---------- */
 function Greeting(q){var a=useState(new Date().getHours()),hr=a[0],set=a[1];useEffect(function(){var t=setInterval(function(){set(new Date().getHours())},60000);return function(){clearInterval(t)}},[]);
-  var ic=hr<5?"🌙":hr<14?"☀️":hr<18?"🌤️":"🌙",tx=(hr<14?"صباح الفل":"مساء الفل")+(q.name?" يا "+q.name:"");
+  var ic=hr<5?"🌙":hr<14?"☀️":hr<18?"🌤️":"🌙",tx=(hr<14?"صباح الفل":"مساء الخير")+(q.name?" يا "+q.name:"");
   return h("div",{className:"greet",id:"greet"},h("span",{className:"gi"},ic),h("span",null,tx))}
 var DayCard=React.memo(function(p){var k=p.k;return h("button",{type:"button",className:"glass daycard","data-d":k,onClick:function(){p.openDay(k)}},h("div",{className:"l"},h("b",null,dayName(k)),h("span",{style:{color:"#0b8f69",fontWeight:700}},ar(p.left)+" جنيه ‹")),h("div",{className:"m"},"صرفت "+ar(p.o)+(p.i?" • قبضت "+ar(p.i):"")))});
 var DayList=React.memo(function(p){var E=p.E,a=useState(30),lim=a[0],setLim=a[1];
@@ -1044,4 +1044,4 @@ new MutationObserver(sched).observe(document.getElementById("root"),{childList:t
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
- </html>
+</html>
